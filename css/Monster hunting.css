@@ -1,0 +1,2488 @@
+/* ==========================================================================
+   SAGRAS WORLD THEME - MONSTER HUNTER x HELIANA S GUIDE (V9 - ARTICLEBLOCK COVERS)
+   Direction artistique : Monster Hunter / Heliana s Guide to Monster Hunting
+   Palette de référence : Color-Hex #28800 (#006e51, #af9483, #ad5d5d, #d8ae47, #9dafaf)
+   Cible : World Anvil (Default World Anvil Theme sans blocs custom requis)
+   Priorité absolue : Lisibilité maximale (contraste élevé) + Âme parchemin vieilli
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. POLICES  et  TYPOGRAPHIE (Just Another Hand conservée pour les citations)
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: Meddon;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/meddon/v24/kmK8ZqA2EgDNeHTpgx1A.woff2);
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: Just Another Hand;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/justanotherhand/v19/845CNN4-AJyIGvIou-6yJKyptyOpOfr4DGg.woff2);
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: Roboto;
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3KUBGEe.woff2);
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: Roboto;
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.woff2);
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: Roboto;
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFOKCnqEu92Fr1Mu53ZEC9_Vu3r1gIhOszmOClHrs6ljXfMMLoHQuAb-k2Qn.woff2);
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: Roboto;
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFOKCnqEu92Fr1Mu53ZEC9_Vu3r1gIhOszmOClHrs6ljXfMMLoHQuAj-kw.woff2);
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* --------------------------------------------------------------------------
+   2. VARIABLES THÉMATIQUES (COLOR-HEX #28800 + EXTENSIONS LISIBLES)
+   -------------------------------------------------------------------------- */
+* {
+  /* Polices */
+  --fontClassic: Roboto, sans-serif;
+  --fontQuote: Just Another Hand, cursive;
+  --fontScript: Meddon, cursive;
+
+  /* Cœur Color-Hex #28800 (Monster Hunter Color Palette) */
+  --colorGreen: #006e51;           /* Vert forêt / émeraude chasseur (palette #28800) */
+  --colorCreamRaw: #af9483;        /* Taupe parchemin chaud d origine (palette #28800) */
+  --colorRed: #ad5d5d;             /* Rouge cèdre / sceau de guilde (palette #28800) */
+  --colorYellow: #d8ae47;          /* Or / laiton patiné (palette #28800) */
+  --colorPaleBlue: #9dafaf;        /* Ardoise brumeuse / sauge (palette #28800) */
+
+  /* Nuances d émeraude chasseur */
+  --colorHunterDeep: #004734;      /* Vert profond très contrasté sur parchemin */
+  --colorHunterDark: #002b20;      /* Vert nuit pour barres latérales  et  infobulles */
+  --colorHunterMid: #005c44;       /* Vert intermédiaire pour sous-titres et survols */
+  --colorGreenHover: #008562;      /* Vert vif au survol */
+  --colorGreenLink: #004734;       /* Liens sombres (contraste AAA/AA+ sur beige) */
+
+  /* Nuances laiton, cèdre  et  cuir */
+  --colorBrass: #d8ae47;           /* Laiton principal (#28800) */
+  --colorBrassLight: #edd082;      /* Laiton lumineux sur fonds sombres */
+  --colorBrassDark: #876316;       /* Laiton bronze foncé lisible sur parchemin */
+  --colorCedarDark: #7c3636;       /* Cèdre sombre (contraste élevé pour H4/dates) */
+  --colorLeather: #4e3330;         /* Cuir sombre Heliana (assorti à stat-block-header.png) */
+  --colorStatBorder: #684938;      /* Liseré bronze/cuir des statblocks */
+
+  /* Surfaces parchemin beige semi-transparentes  et  encre chaude */
+  --colorPageBg: rgba(214, 196, 180, 0.90);   /* Parchemin beige #af9483 adouci  et  semi-transparent */
+  --colorCream: rgba(214, 196, 180, 0.90);    /* Alias compatibilité */
+  --colorCreamFull: #f8f1e4;                  /* Ivoire chaud lisible sur fonds sombres/pinceaux */
+  --colorCreamBox: rgba(226, 211, 196, 0.94); /* Fond des Alouds (approuvé) */
+  --colorStatBg: rgba(204, 184, 167, 0.92);   /* Fond des statblocks  et  panels (teinte #af9483 chaude) */
+  --colorSlateSoft: rgba(157, 175, 175, 0.24);/* Alternance douce des tableaux */
+  --colorInk: #1a1310;                        /* Encre sépia-ébène très contrastée (  8.5:1) */
+  --colorInkMuted: #4f4037;                   /* Encre atténuée pour métadonnées */
+  --colorWhite: #ffffff;
+  --colorDullWhite: #efe5d8;
+}
+
+/* --------------------------------------------------------------------------
+   3. ARRIÈRE-PLANS MULTIPLES PAR TYPE D ARTICLE (ROTATION PAR TEMPLATE)
+   Note : CSS pur ne permet pas l aléatoire par rechargement sur World Anvil ;
+   les 11 illustrations valides tournent selon la catégorie / le template.
+   -------------------------------------------------------------------------- */
+.user-css-presentation {
+  background: url(https://i.imgur.com/QfQRnHs.png) no-repeat center center fixed !important;
+  background-size: cover !important;
+}
+
+/* Espèces, Monstres, Flore  et  États (Congalala  et  flore émeraude) */
+.user-css-presentation:has(.template-species),
+.user-css-presentation:has(.template-condition) {
+  background-image: url(https://i.redd.it/8doqraw5gpke1.jpg) !important;
+}
+
+/* Mythes, Sorts, Rituels  et  Intrigues (Caverne toile d ombre Nerscylla) */
+.user-css-presentation:has(.template-myth),
+.user-css-presentation:has(.template-spell),
+.user-css-presentation:has(.template-plot),
+.user-css-presentation:has(.template-ritual) {
+  background-image: url(https://i.redd.it/t5losc95gpke1.jpg) !important;
+}
+
+/* Villes, Organisations, Guildes, Professions (Oasis du chasseur  et  Seikret) */
+.user-css-presentation:has(.template-settlement),
+.user-css-presentation:has(.template-organization),
+.user-css-presentation:has(.template-building),
+.user-css-presentation:has(.template-profession) {
+  background-image: url(https://i.redd.it/jslqrp4mjs0h1.jpg) !important;
+}
+
+/* Lieux, Géographie, Merveilles naturelles (Forêt Écarlate  et  cascade) */
+.user-css-presentation:has(.template-location),
+.user-css-presentation:has(.template-landmark),
+.user-css-presentation:has(.template-naturalLaw) {
+  background-image: url(https://i.redd.it/3vjerxj4gpke1.jpg) !important;
+}
+
+/* Personnages, Rangs, Titres, Ethnies (Plaines venteuses à dos de Seikret) */
+.user-css-presentation:has(.template-person),
+.user-css-presentation:has(.template-rank),
+.user-css-presentation:has(.template-title),
+.user-css-presentation:has(.template-ethnicity) {
+  background-image: url(https://i.redd.it/u236a0iljs0h1.jpg) !important;
+}
+
+/* Conflits militaires, Sessions, Rapports, Récits (Désert  et  arche au crépuscule) */
+.user-css-presentation:has(.template-militaryConflict),
+.user-css-presentation:has(.template-report),
+.user-css-presentation:has(.template-prose),
+.user-css-presentation:has(.template-document) {
+  background-image: url(https://i.imgur.com/xqSjh2Y.png) !important;
+}
+
+/* Objets, Matériaux, Technologies, Véhicules (Cristaux  et  forge volcanique) */
+.user-css-presentation:has(.template-item),
+.user-css-presentation:has(.template-material),
+.user-css-presentation:has(.template-technology),
+.user-css-presentation:has(.template-vehicle) {
+  background-image: url(https://i.imgur.com/fyDJBgI.png) !important;
+}
+
+/* Lois, Langues, Traditions, Formations (Plateau de Corail lumineux) */
+.user-css-presentation:has(.template-law),
+.user-css-presentation:has(.template-language),
+.user-css-presentation:has(.template-tradition),
+.user-css-presentation:has(.template-formation) {
+  background-image: url(https://i.imgur.com/tv19HIB.png) !important;
+}
+
+/* Articles génériques (Caverne glaciale  et  Blangonga) */
+.user-css-presentation:has(.template-article) {
+  background-image: url(https://i.redd.it/bkmmm6m6gpke1.jpg) !important;
+}
+
+/* Chronologies (Val putride / strates du passé) */
+.user-css-presentation:has(.page-timeline) {
+  background-image: url(https://i.redd.it/vbbe54qrlaf01.jpg) !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. FEUILLE DE PARCHEMIN SEMI-TRANSPARENTE  et  TEXTE GLOBAL
+   -------------------------------------------------------------------------- */
+.user-css.page,
+.user-css-extended .page,
+.user-css-extended .card-box {
+  position: relative !important;
+  background-color: var(--colorPageBg) !important;
+  background-image: radial-gradient(ellipse at center, rgba(242, 229, 214, 0.25) 0%, rgba(145, 114, 94, 0.16) 100%) !important;
+  color: var(--colorInk) !important;
+  border: 1px solid rgba(104, 73, 56, 0.55) !important;
+  box-shadow: 0 10px 34px rgba(15, 10, 8, 0.55), inset 0 0 60px rgba(88, 60, 44, 0.14) !important;
+  border-radius: 3px;
+}
+
+.user-css,
+.user-css p,
+.user-css .user-css-vignette,
+.user-css .article-content-left,
+.user-css .article-content-right,
+.user-css .article-content-full-footer,
+.user-css li,
+.user-css-extended,
+.user-css-extended p {
+  font-family: var(--fontClassic);
+  color: var(--colorInk);
+  font-size: 15.5px;
+  line-height: 1.65;
+  text-align: left;
+  background-color: transparent;
+}
+
+.user-css .subheading,
+.user-css .article-metadata,
+.user-css .world-authors,
+.user-css .credits,
+.user-css .artist-credits,
+.user-css small,
+.user-css .text-muted {
+  color: var(--colorInkMuted) !important;
+}
+
+.user-css b,
+.user-css strong,
+.user-css-extended b,
+.user-css-extended strong {
+  font-weight: 700;
+  color: var(--colorInk);
+}
+
+/* --------------------------------------------------------------------------
+   5. COUVERTURE D ARTICLE, RECHERCHE  et  BOUTON ACCUEIL (SUR L IMAGE EN HAUT)
+   -------------------------------------------------------------------------- */
+/* L image de couverture (#cover) reste collée tout en haut et totalement seamless (PNG transparents préservés) */
+.user-css div#cover.row,
+.user-css.page #cover.cover {
+  margin-top: 0 !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+
+.user-css #cover img {
+  margin-top: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Barre de recherche superposée en haut à gauche sur l image de couverture */
+.user-css .search-form {
+  position: absolute !important;
+  top: 18px !important;
+  left: 20px !important;
+  right: auto !important;
+  margin: 0 !important;
+  z-index: 30 !important;
+}
+
+.user-css .search-form .form-group {
+  position: relative;
+  margin: 0;
+}
+
+.user-css .search-form .typeahead-input {
+  width: 230px;
+  height: 36px;
+  padding: 6px 38px 6px 14px;
+  background-color: rgba(246, 237, 224, 0.90) !important;
+  color: var(--colorInk) !important;
+  border: 1.5px solid var(--colorBrass) !important;
+  border-radius: 5px !important;
+  font-size: 13.5px;
+  font-weight: 500;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(4px);
+}
+
+.user-css .search-form .typeahead-input::placeholder {
+  color: var(--colorInkMuted);
+}
+
+.user-css .search-form .typeahead-input:focus {
+  outline: none;
+  background-color: #faf3e8 !important;
+  border-color: var(--colorGreen) !important;
+  box-shadow: 0 0 0 2px rgba(0, 110, 81, 0.35), 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.user-css .search-form #search-button,
+.user-css .search-form button {
+  position: absolute !important;
+  top: 50% !important;
+  right: 8px !important;
+  transform: translateY(-50%);
+  background: transparent !important;
+  border: none !important;
+  color: var(--colorHunterDeep) !important;
+  padding: 2px 4px !important;
+}
+
+.user-css .search-form #search-button:hover {
+  color: var(--colorCedarDark) !important;
+}
+
+/* Permet à .backtoworld a de se positionner en haut à droite face à la recherche */
+.user-css:has(#cover) div#header,
+.user-css:has(#cover) div.backtoworld {
+  position: static !important;
+}
+
+/* Bouton Aller à la Page d Accueil en haut à droite sur l image de couverture */
+.user-css:has(#cover) div.backtoworld a,
+.user-css.page-timeline .nav-strip a {
+  position: absolute !important;
+  top: 18px !important;
+  right: 20px !important;
+  left: auto !important;
+  z-index: 30 !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px !important;
+  background: rgba(0, 43, 32, 0.88) !important;
+  color: var(--colorCreamFull) !important;
+  border: 1.5px solid var(--colorBrass) !important;
+  border-radius: 5px !important;
+  font-family: var(--fontClassic);
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  font-style: normal !important;
+  letter-spacing: 0.3px;
+  text-decoration: none !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.45) !important;
+  backdrop-filter: blur(4px);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.user-css:has(#cover) div.backtoworld a::before {
+  content: attr(data-x);
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background-color: var(--colorBrassLight);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.user-css:has(#cover) div.backtoworld a:hover,
+.user-css.page-timeline .nav-strip a:hover {
+  background: var(--colorGreen) !important;
+  border-color: var(--colorBrassLight) !important;
+  color: var(--colorWhite) !important;
+  transform: translateY(-1px);
+  text-decoration: none !important;
+}
+
+/* Repli propre si un article n a pas d image de couverture (#cover absent) */
+.user-css:not(:has(#cover)) .search-form {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  margin-bottom: 12px !important;
+}
+
+.user-css:not(:has(#cover)) div.backtoworld a {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 7px 15px !important;
+  background: var(--colorHunterDark) !important;
+  color: var(--colorCreamFull) !important;
+  border: 1.5px solid var(--colorBrass) !important;
+  border-radius: 5px !important;
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* Résultats d autocomplétion de la recherche */
+.user-css .search-form .typeahead-results,
+.user-css .typeahead.dropdown-menu {
+  background-color: #f3e8d8 !important;
+  border: 1.5px solid var(--colorBrass) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+.user-css .typeahead.dropdown-menu li a {
+  color: var(--colorInk) !important;
+  font-style: normal;
+}
+
+.user-css .typeahead.dropdown-menu li.active a,
+.user-css .typeahead.dropdown-menu li a:hover {
+  background-color: var(--colorGreen) !important;
+  color: var(--colorWhite) !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. TITRES  et  HIÉRARCHIE VISUELLE (H1 Halo, H2 Pinceau, H3   H4   H5)
+   -------------------------------------------------------------------------- */
+/* Titre du Monde sur l accueil */
+.user-css h1.world-title {
+  position: relative;
+  font-family: var(--fontClassic);
+  font-size: 52px;
+  font-weight: 900;
+  color: var(--colorHunterDeep) !important;
+  text-shadow:
+    0 0 10px rgba(248, 241, 228, 0.94),
+    0 0 20px rgba(248, 241, 228, 0.85),
+    0 0 32px rgba(216, 174, 71, 0.45);
+  background: none !important;
+  padding: 16px 20px 36px 20px;
+  margin-bottom: 8px;
+}
+
+.user-css h1.world-title::after {
+  content: attr(data-x);
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(62%, 520px);
+  height: 28px;
+  background: url(https://www.worldanvil.com/uploads/images/b5ba355864016e3cb3b6f0fd8ca28673.png) center / contain no-repeat;
+  filter: hue-rotate(150deg) saturate(2.1) brightness(0.76);
+  pointer-events: none;
+}
+
+/* Date actuelle sur la page d accueil  vers  Police manuscrite des citations */
+.user-css h3.world-currentDate {
+  font-family: var(--fontQuote) !important;
+  font-size: 36px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.8px;
+  text-transform: none !important;
+  color: var(--colorBrassDark) !important;
+  border-bottom: none !important;
+  margin-top: 6px;
+  margin-bottom: 14px;
+  text-shadow: 0 1px 0 rgba(255, 248, 236, 0.85);
+}
+
+.user-css h3.world-currentDate::before,
+.user-css h3.world-currentDate::after {
+  content: attr(data-x);
+  display: inline-block;
+  width: 24px;
+  height: 2px;
+  background-color: var(--colorBrassDark);
+  vertical-align: middle;
+  margin: 0 10px;
+  opacity: 0.78;
+}
+
+/* Titre principal de l article (H1) : vert forêt harmonieux + fioritures H1 adaptées en largeur  et  multi-lignes */
+.user-css .article-title h1,
+.user-css h1.article-title,
+.user-css h1.timeline-header,
+.user-css .col-md-12.article-title h1 {
+  position: relative;
+  z-index: 1;
+  font-size: 36px;
+  line-height: 1.28;
+  font-weight: 900;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--colorHunterDeep);
+  text-shadow:
+    0 0 8px rgba(248, 241, 228, 0.95),
+    0 0 18px rgba(248, 241, 228, 0.82),
+    0 0 28px rgba(216, 174, 71, 0.45);
+  background: none !important;
+  padding: 36px 45px;
+  margin-top: 10px;
+  margin-bottom: 16px;
+}
+
+/* Barre supérieure et inférieure de title_h1.png teintées en vert chasseur (aucun débordement sur titres longs) */
+.user-css .article-title h1::before,
+.user-css h1.article-title::before,
+.user-css h1.timeline-header::before,
+.user-css .col-md-12.article-title h1::before,
+.user-css .article-title h1::after,
+.user-css h1.article-title::after,
+.user-css h1.timeline-header::after,
+.user-css .col-md-12.article-title h1::after {
+  content: attr(data-x);
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 30px;
+  z-index: -1;
+  background-image: url(https://www.worldanvil.com/uploads/images/0cac3d3fb78043b5d5116fc3f1ff5b16.png);
+  background-size: 100% 108px;
+  background-repeat: no-repeat;
+  filter: hue-rotate(150deg) saturate(2.1) brightness(0.76);
+  pointer-events: none;
+}
+
+.user-css .article-title h1::before,
+.user-css h1.article-title::before,
+.user-css h1.timeline-header::before,
+.user-css .col-md-12.article-title h1::before {
+  top: 0;
+  background-position: top center;
+}
+
+.user-css .article-title h1::after,
+.user-css h1.article-title::after,
+.user-css h1.timeline-header::after,
+.user-css .col-md-12.article-title h1::after {
+  bottom: 0;
+  background-position: bottom center;
+}
+
+/* Coup de pinceau dynamique 9-slice pour BBCode [h1]  vers  H2 */
+.user-css h2,
+.user-css.page-world-homepage h2,
+.user-css.page-category h2,
+.user-css-extended h2 {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  color: var(--colorCreamFull) !important;
+  font-family: var(--fontClassic);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-transform: capitalize;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.80);
+  background: none !important;
+  border: none !important;
+  padding: 12px 92px 12px 24px;
+  margin: 28px 0 14px 0;
+  box-sizing: border-box;
+}
+
+.user-css h2::before,
+.user-css.page-world-homepage h2::before,
+.user-css.page-category h2::before,
+.user-css-extended h2::before {
+  content: attr(data-x);
+  position: absolute;
+  top: -12px;
+  bottom: -10px;
+  left: -10px;
+  right: 0;
+  z-index: -1;
+  border-style: solid;
+  border-color: transparent !important;
+  border-width: 18px 92px 16px 28px;
+  border-image-source: url(https://www.worldanvil.com/uploads/images/848f78058c1636b322394e9322b3248a.png);
+  border-image-slice: 65 570 39 140 fill;
+  border-image-repeat: stretch;
+  filter: hue-rotate(150deg) saturate(2.0) brightness(0.76);
+  pointer-events: none;
+}
+
+/* Centrage propre du coup de pinceau sur les en-têtes d ères de chronologie */
+.user-css .era-header h2 {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Variante compacte des H2 dans les encarts étroits */
+.user-css .panel h2,
+.user-css .aloud h2,
+.user-css .spoiler-content h2,
+.user-css .statblock h2,
+.user-css .item-card h2,
+.user-css .deity-box h2,
+.user-css-extended .aloud h2 {
+  font-size: 19.5px;
+  padding: 9px 58px 9px 16px;
+  margin: 14px 0 10px 0;
+}
+
+.user-css .panel h2::before,
+.user-css .aloud h2::before,
+.user-css .spoiler-content h2::before,
+.user-css .statblock h2::before,
+.user-css .item-card h2::before,
+.user-css .deity-box h2::before,
+.user-css-extended .aloud h2::before {
+  top: -8px;
+  bottom: -7px;
+  left: -6px;
+  border-width: 14px 58px 12px 20px;
+}
+
+/* BBCode [h2]  vers  H3 (Grand sous-titre émeraude  et  laiton) */
+.user-css h3,
+.user-css-extended h3 {
+  font-size: 24px;
+  font-weight: 800;
+  text-transform: capitalize;
+  color: var(--colorHunterDeep);
+  border-bottom: 2px solid var(--colorBrass);
+  padding-bottom: 5px;
+  margin-top: 24px;
+  margin-bottom: 11px;
+}
+
+/* BBCode [h3]  vers  H4 (À mi-chemin entre H3 24px et H5 18px) */
+.user-css h4,
+.user-css-extended h4 {
+  font-size: 21px;
+  font-weight: 700;
+  color: #5c4212;
+  border-bottom: 1px solid rgba(135, 99, 22, 0.48);
+  padding-bottom: 3px;
+  margin-top: 18px;
+  margin-bottom: 9px;
+}
+
+/* BBCode [h4]  vers  H5 (À la taille de l ancien H4 = 18px, sans majuscules forcées) */
+.user-css h5,
+.user-css-extended h5 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--colorLeather);
+  text-transform: none;
+  letter-spacing: 0.2px;
+  margin-top: 14px;
+  margin-bottom: 6px;
+}
+
+/* BBCode [h5]  vers  H6 */
+.user-css h6,
+.user-css-extended h6 {
+  font-size: 15.5px;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--colorInkMuted);
+  margin-top: 10px;
+  margin-bottom: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   7. LIENS  et  SÉPARATEURS
+   -------------------------------------------------------------------------- */
+.user-css a,
+.user-css a:focus,
+.user-css-extended a,
+.user-css-extended a:focus {
+  color: var(--colorGreenLink);
+  font-weight: 700;
+  font-style: italic;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.user-css a:hover,
+.user-css-extended a:hover {
+  color: var(--colorCedarDark);
+  text-decoration: underline;
+}
+
+/* Séparateur horizontal Heliana (ligne bronze-laiton + losange central) */
+.user-css hr {
+  position: relative;
+  border: none;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--colorBrass) 25%, var(--colorBrassDark) 50%, var(--colorBrass) 75%, transparent 100%);
+  margin: 28px auto;
+  overflow: visible;
+}
+
+.user-css hr::after {
+  content: attr(data-x);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  background-color: var(--colorGreen);
+  border: 2px solid var(--colorBrassLight);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* --------------------------------------------------------------------------
+   8. CITATIONS (QUOTE) - SANS FOND COLORÉ, FIORITURE VERTE ADAPTATIVE 9-SLICE
+   -------------------------------------------------------------------------- */
+.user-css blockquote,
+.user-css-extended blockquote {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+  color: var(--colorInk) !important;
+  font-family: var(--fontQuote) !important;
+  font-size: 27px;
+  line-height: 1.32;
+  font-style: italic;
+  text-align: left;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 26px 22px 16px 36px !important;
+  margin: 20px 6px !important;
+}
+
+.user-css blockquote::before,
+.user-css-extended blockquote::before {
+  content: attr(data-x);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-style: solid !important;
+  border-color: transparent !important;
+  border-width: 34px 16px 14px 36px !important;
+  border-image-source: url(https://www.worldanvil.com/uploads/images/9a4f6b49fdfb732435010ed510fed9bc.png) !important;
+  border-image-slice: 350 150 120 360 !important;
+  border-image-repeat: stretch !important;
+  filter: hue-rotate(164deg) saturate(2.1) brightness(0.76);
+}
+
+.user-css blockquote p,
+.user-css-extended blockquote p,
+.user-css blockquote div,
+.user-css blockquote span {
+  font-family: var(--fontQuote) !important;
+  font-size: inherit;
+  line-height: inherit;
+  color: var(--colorInk);
+}
+
+/* Tous les titres à l intérieur d une quote changent aussi pour la police des quotes */
+.user-css blockquote h1,
+.user-css blockquote h2,
+.user-css blockquote h3,
+.user-css blockquote h4,
+.user-css blockquote h5,
+.user-css blockquote h6,
+.user-css-extended blockquote h1,
+.user-css-extended blockquote h2,
+.user-css-extended blockquote h3,
+.user-css-extended blockquote h4,
+.user-css-extended blockquote h5,
+.user-css-extended blockquote h6 {
+  font-family: var(--fontQuote) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  text-transform: none !important;
+  letter-spacing: 0.4px;
+  color: var(--colorHunterDeep) !important;
+  text-shadow: none !important;
+  background: none !important;
+  border: none !important;
+  border-bottom: 1.5px solid rgba(135, 99, 22, 0.45) !important;
+  padding: 0 0 2px 0 !important;
+  margin: 4px 0 8px 0 !important;
+  width: fit-content;
+}
+
+.user-css blockquote h1::before,
+.user-css blockquote h1::after,
+.user-css blockquote h2::before,
+.user-css-extended blockquote h2::before {
+  content: none !important;
+  display: none !important;
+}
+
+.user-css blockquote h1 { font-size: 38px; }
+.user-css blockquote h2 { font-size: 34px; }
+.user-css blockquote h3 { font-size: 30px; }
+.user-css blockquote h4 { font-size: 27px; }
+.user-css blockquote h5 { font-size: 24px; }
+
+.user-css blockquote .author {
+  display: block;
+  color: var(--colorBrassDark) !important;
+  font-family: var(--fontClassic) !important;
+  font-size: 13px !important;
+  font-weight: 700;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  text-align: right;
+  margin-top: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   9. ALOUD  vers  STYLE HELIANA S GUIDE SIDEBAR OFFICIEL (CONSERVÉ TEL QUEL)
+   Asset officiel : helianas-sidebar.png / helianas-sidebar-small.png
+   -------------------------------------------------------------------------- */
+.user-css .aloud,
+.user-css-extended .aloud {
+  position: relative;
+  background-color: var(--colorCreamBox) !important;
+  color: var(--colorHunterDeep) !important;
+  border: none !important;
+  box-shadow: 0 5px 14px rgba(0, 50, 49, 0.14);
+  border-radius: 0;
+  padding: 26px 26px 24px 26px;
+  margin: 36px 8px;
+  font-size: 16px;
+  line-height: 1.6;
+  font-style: normal;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.user-css .aloud:hover,
+.user-css-extended .aloud:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 50, 49, 0.20);
+}
+
+.user-css .aloud::before,
+.user-css-extended .aloud::before {
+  content: attr(data-x);
+  position: absolute;
+  top: -17px;
+  left: 0;
+  right: 0;
+  height: 19px;
+  background-image: url(https://media.dndbeyond.com/compendium-images/hgtmh/ui/helianas-sidebar.png);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.user-css .aloud::after,
+.user-css-extended .aloud::after {
+  content: attr(data-x);
+  position: absolute;
+  bottom: -17px;
+  left: 0;
+  right: 0;
+  height: 19px;
+  background-image: url(https://media.dndbeyond.com/compendium-images/hgtmh/ui/helianas-sidebar.png);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  transform: scaleY(-1);
+  pointer-events: none;
+}
+
+.user-css .aloud p,
+.user-css-extended .aloud p {
+  color: var(--colorHunterDeep);
+  background-color: transparent;
+}
+
+@media (max-width: 534px) {
+  .user-css .aloud::before,
+  .user-css-extended .aloud::before {
+    background-image: url(https://media.dndbeyond.com/compendium-images/hgtmh/ui/helianas-sidebar-small.png);
+    top: -20px;
+    height: 20px;
+  }
+  .user-css .aloud::after,
+  .user-css-extended .aloud::after {
+    background-image: url(https://media.dndbeyond.com/compendium-images/hgtmh/ui/helianas-sidebar-small.png);
+    bottom: -20px;
+    height: 20px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. PANELS, SIDE PANELS  et  ARTICLE BLOCKS  vers  STATBLOCKS HELIANA
+   Marge supérieure généreuse pour éviter tout chevauchement sur le texte du dessus
+   -------------------------------------------------------------------------- */
+.user-css div.article-panel,
+.user-css-extended div.article-panel,
+.user-css .article-content-right .panel,
+.user-css .widget-community .panel,
+.user-css .panel.panel-default {
+  position: relative;
+  background-color: var(--colorStatBg) !important;
+  color: var(--colorInk) !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  border-left: 1px solid rgba(104, 73, 56, 0.55) !important;
+  border-right: 1px solid rgba(104, 73, 56, 0.55) !important;
+  box-shadow: 0 5px 14px rgba(45, 34, 28, 0.24) !important;
+  border-radius: 0 !important;
+  padding: 20px 16px 20px 16px;
+  margin-top: 44px !important;
+  margin-bottom: 42px !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.user-css div.article-panel:hover,
+.user-css-extended div.article-panel:hover,
+.user-css .article-content-right .panel:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(45, 34, 28, 0.34) !important;
+}
+
+/* Ornement supérieur Statblock (teinté vert chasseur, cantonné dans la marge de 44px) */
+.user-css div.article-panel::before,
+.user-css-extended div.article-panel::before,
+.user-css .article-content-right .panel::before,
+.user-css .widget-community .panel::before,
+.user-css .panel.panel-default::before {
+  content: attr(data-x);
+  position: absolute;
+  top: -17px;
+  left: -1px;
+  right: -1px;
+  height: 21px;
+  background-image: url(https://media.dndbeyond.com/compendium-images/hgtmh/ui/stat-block-header.png);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  filter: hue-rotate(150deg) saturate(2.1) brightness(0.76);
+  pointer-events: none;
+}
+
+/* Ornement inférieur Statblock (miroir vert chasseur) */
+.user-css div.article-panel::after,
+.user-css-extended div.article-panel::after,
+.user-css .article-content-right .panel::after,
+.user-css .widget-community .panel::after,
+.user-css .panel.panel-default::after {
+  content: attr(data-x);
+  position: absolute;
+  bottom: -17px;
+  left: -1px;
+  right: -1px;
+  height: 21px;
+  background-image: url(https://media.dndbeyond.com/compendium-images/hgtmh/ui/stat-block-header.png);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  transform: scaleY(-1);
+  filter: hue-rotate(150deg) saturate(2.1) brightness(0.76);
+  pointer-events: none;
+}
+
+.user-css .article-content-right .panel-heading,
+.user-css .panel.panel-default .panel-heading {
+  background: transparent !important;
+  border-bottom: 2px solid var(--colorBrass) !important;
+  color: var(--colorHunterDeep) !important;
+  font-weight: 800;
+  padding: 4px 4px 8px 4px;
+}
+
+.user-css .article-content-right .panel-body {
+  padding: 6px 4px;
+}
+
+/* Couverture à l intérieur des Article Blocks (accueil, catégories et articles) */
+.user-css .article-panel .cover,
+.user-css-extended .article-panel .cover {
+  margin: -4px -4px 12px -4px !important;
+  border-bottom: 2px solid var(--colorBrass) !important;
+  box-shadow: none !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Titre d Article Block façon Nom de Monstre Heliana */
+.user-css .article-panel .details h5,
+.user-css .article-panel .heading {
+  text-align: center;
+  font-family: var(--fontClassic);
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--colorHunterDeep) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  margin-top: 4px;
+  margin-bottom: 4px;
+  transition: color 0.2s ease;
+}
+
+.user-css .article-panel:hover .details h5,
+.user-css .article-panel:hover .heading {
+  color: var(--colorGreenHover) !important;
+}
+
+.user-css .article-panel .details .subheading {
+  text-align: center;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--colorInkMuted) !important;
+  border-bottom: 2px solid var(--colorBrass);
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+.user-css .article-panel .excerpt,
+.user-css-extended .article-panel .excerpt,
+.user-css .article-panel .details p {
+  text-align: left;
+  background: transparent !important;
+  color: var(--colorInk) !important;
+  font-size: 14.5px;
+  line-height: 1.5;
+  padding: 2px 4px;
+}
+
+/* --------------------------------------------------------------------------
+   11. SPOILERS STYLISÉS (FERMÉ  et  DÉVOILÉ - CARNET DE CHASSEUR)
+   -------------------------------------------------------------------------- */
+
+
+.user-css .spoiler-button,
+.user-css a.spoiler-button,
+.user-css-extended .spoiler-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(180deg, #006e51 0%, #004734 100%) !important;
+  color: var(--colorCreamFull) !important;
+  border: 1.5px solid var(--colorBrass) !important;
+  border-bottom: 3px solid var(--colorBrassDark) !important;
+  border-radius: 4px !important;
+  padding: 8px 18px !important;
+  font-family: var(--fontClassic) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  font-style: normal !important;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  box-shadow: 0 3px 9px rgba(0, 36, 26, 0.28), inset 0 1px 0 rgba(237, 208, 130, 0.35);
+  transition: all 0.2s ease;
+}
+
+.user-css .spoiler-button::before {
+  content: attr(data-x);
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--colorBrassLight);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.user-css .spoiler-button:hover,
+.user-css .spoiler-button[aria-expanded=true] {
+  background: linear-gradient(180deg, #9a741b 0%, #684b0d 100%) !important;
+  border-color: var(--colorBrassLight) !important;
+  border-bottom-color: #3f2b05 !important;
+  color: var(--colorWhite) !important;
+  text-decoration: none !important;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(52, 38, 10, 0.34);
+}
+
+.user-css .spoiler-button[aria-expanded=true]::before {
+  background-color: var(--colorBrassLight);
+}
+
+.user-css .spoiler-content,
+.user-css .well.spoiler-content,
+.user-css-extended .spoiler-content {
+  position: relative;
+  background: linear-gradient(135deg, rgba(226, 211, 196, 0.94) 0%, rgba(196, 173, 155, 0.92) 100%) !important;
+  color: var(--colorInk) !important;
+  border: 1px solid rgba(104, 73, 56, 0.45) !important;
+  border-left: 5px solid var(--colorGreen) !important;
+  border-top: 2px solid var(--colorBrass) !important;
+  border-radius: 0 6px 6px 6px !important;
+  padding: 18px 22px !important;
+  margin-top: 10px !important;
+  box-shadow: inset 0 0 22px rgba(78, 51, 48, 0.12), 0 4px 14px rgba(0, 0, 0, 0.14) !important;
+}
+
+.user-css .spoiler-content::before {
+  content: attr(data-x);
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  background-color: var(--colorBrass);
+  transform: rotate(45deg);
+  opacity: 0.8;
+}
+
+.user-css pre,
+.user-css code {
+  background-color: rgba(235, 223, 210, 0.90) !important;
+  color: var(--colorHunterDeep) !important;
+  border: 1px solid rgba(135, 99, 22, 0.35);
+  border-radius: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   12. TABLES  et  INTERACTIVE TABLES (THALES)  vers  RENDU IDENTIQUE ET SANS DÉBORDEMENT
+   Note WA : styles.css peint td en #fff et styles-2018.css peint tr en #e8e4dc ;
+   thales.css exige width: unset sur .thales-table et le fond posé sur UNE seule couche.
+   -------------------------------------------------------------------------- */
+.user-css .table,
+.user-css table,
+.user-css.page .table tbody,
+.user-css table tbody,
+.user-css.page .table tbody tr,
+.user-css table tr,
+.user-css.page .table-striped tbody tr:nth-of-type(odd),
+.user-css table tr:nth-child(odd),
+.user-css .thales-render,
+.user-css .thales-table {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--colorInk) !important;
+  border-collapse: collapse !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.user-css .table,
+.user-css table:not(.thales-table) {
+  margin: 18px 0;
+  width: 100%;
+}
+
+/* Restaurer la largeur intrinsèque des colonnes Thales pour éviter tout dépassement à droite */
+.user-css .thales-wrapper .thales-table {
+  width: fit-content !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+
+.user-css.page .table thead tr th,
+.user-css table th,
+.user-css .thales-render thead th,
+.user-css .thales-table thead th {
+  background: var(--colorHunterDeep) !important;
+  background-color: var(--colorHunterDeep) !important;
+  color: var(--colorCreamFull) !important;
+  border: none !important;
+  border-bottom: 2.5px solid var(--colorBrass) !important;
+  font-weight: 700;
+  font-size: 13.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 10px 12px !important;
+}
+
+.user-css .thales-table thead th {
+  padding: 0 !important;
+}
+
+.user-css.page .table tbody tr td,
+.user-css.page .table tbody tr th,
+.user-css table:not(.thales-table) td,
+.user-css .thales-wrapper .thales-row td.thales-cell,
+.user-css .thales-wrapper .thales-row .thales-cell-rendered,
+.user-css .thales-wrapper .thales-row .thales-cell span, .user-css .thales-wrapper .thales-row .thales-cell div, .user-css .thales-wrapper .thales-row .thales-cell a {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--colorInk) !important;
+  border: none !important;
+  border-top: none !important;
+  border-bottom: 1px solid rgba(104, 73, 56, 0.16) !important;
+}
+
+.user-css.page .table tbody tr td,
+.user-css.page .table tbody tr th,
+.user-css table:not(.thales-table) td {
+  padding: 8px 12px !important;
+}
+
+/* Alternance identique sans blanc éclatant : taupe doux sur lignes impaires, parchemin sur lignes paires */
+.user-css.page .table tbody tr:nth-child(odd) td,
+.user-css.page .table-striped tbody tr:nth-of-type(odd) td,
+.user-css table:not(.thales-table) tbody tr:nth-child(odd) td,
+.user-css .thales-wrapper .thales-table tbody tr.thales-row:nth-child(odd) {
+  background: rgba(104, 73, 56, 0.12) !important;
+  background-color: rgba(104, 73, 56, 0.12) !important;
+}
+
+.user-css.page .table tbody tr:nth-child(even) td,
+.user-css.page .table-striped tbody tr:nth-of-type(even) td,
+.user-css table:not(.thales-table) tbody tr:nth-child(even) td,
+.user-css .thales-wrapper .thales-table tbody tr.thales-row:nth-child(even) {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+.user-css.page .table tbody tr:hover td,
+.user-css table:not(.thales-table) tbody tr:hover td,
+.user-css .thales-wrapper .thales-table tbody tr.thales-row:hover {
+  background: rgba(216, 174, 71, 0.22) !important;
+  background-color: rgba(216, 174, 71, 0.22) !important;
+}
+
+/* Interactive Tables (Thales) : variables natives alignées */
+.user-css-presentation .thales-wrapper {
+  padding: 0;
+  --TableBorder: none;
+  --TableBackground: transparent;
+  --TableHeaderBackground: #004734;
+  --TableHeaderBorder: 2px solid #d8ae47;
+  --TableHeaderFontColor: #f8f1e4;
+  --TableRowBorder: 1px solid rgba(104, 73, 56, 0.16);
+  --TableRowHoverBackground: rgba(216, 174, 71, 0.22);
+  --TableRowRollBackground: rgba(0, 110, 81, 0.18);
+  --TableCellBackground: transparent;
+  --TableCellFontColor: #1a1310;
+  --TableCellBorder: none;
+}
+
+.user-css .thales-search-box,
+.user-css .thales-ui-features input {
+  background-color: rgba(246, 237, 224, 0.90) !important;
+  color: var(--colorInk) !important;
+  border: 1px solid var(--colorBrassDark) !important;
+  border-radius: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   13. BREADCRUMB, TOC  et  NAVIGATION LATÉRALE GAUCHE
+   -------------------------------------------------------------------------- */
+.user-css .breadcrumb,
+.user-css .world-global-article-introduction .breadcrumb {
+  background-color: rgba(0, 71, 52, 0.10) !important;
+  border: 1px solid rgba(135, 99, 22, 0.42);
+  border-radius: 4px;
+  padding: 6px 14px;
+  font-size: 13px;
+}
+
+.user-css .breadcrumb a,
+.user-css .breadcrumb .active {
+  color: var(--colorHunterDeep) !important;
+  font-style: normal;
+}
+
+/* Table des matières interne de l article */
+.user-css div.articletoc {
+  background: var(--colorStatBg);
+  border: none;
+  border-left: 4px solid var(--colorGreen);
+  border-right: 1px solid rgba(104, 73, 56, 0.4);
+  border-bottom: 1px solid rgba(104, 73, 56, 0.4);
+  border-radius: 0 4px 4px 0;
+  padding: 12px 18px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.10);
+}
+
+.user-css div.articletoc a {
+  color: var(--colorHunterDeep);
+  font-style: normal;
+}
+
+/* Menu de navigation latéral gauche (#world-navigation-sidebar) */
+#world-navigation-sidebar,
+#world-navigation-sidebar.user-css {
+  background: linear-gradient(180deg, #002b20 0%, #0a1f1a 100%) !important;
+  color: var(--colorCreamFull) !important;
+  border-right: 2px solid var(--colorBrass) !important;
+  box-shadow: 4px 0 18px rgba(0, 0, 0, 0.55);
+}
+
+#world-navigation-sidebar h1,
+#world-navigation-sidebar h2,
+#world-navigation-sidebar h3,
+#world-navigation-sidebar h4,
+#world-navigation-sidebar .world-title {
+  color: var(--colorBrassLight) !important;
+  font-family: var(--fontClassic);
+  font-weight: 800;
+  text-transform: uppercase;
+  text-shadow: none !important;
+  background: none !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(216, 174, 71, 0.40) !important;
+  padding: 6px 8px !important;
+  margin: 8px 0 !important;
+}
+
+#world-navigation-sidebar h2::before {
+  content: none !important;
+  display: none !important;
+}
+
+#world-navigation-sidebar a,
+#world-navigation-sidebar .btn-link {
+  color: #e9dfd0 !important;
+  font-style: normal !important;
+  font-weight: 500;
+  display: block;
+  padding: 5px 10px;
+  border-left: 3px solid transparent;
+  border-radius: 0 4px 4px 0;
+  transition: all 0.15s ease;
+}
+
+#world-navigation-sidebar a:hover,
+#world-navigation-sidebar li.active a {
+  background-color: rgba(0, 110, 81, 0.35) !important;
+  color: var(--colorBrassLight) !important;
+  border-left: 3px solid var(--colorBrass);
+  text-decoration: none;
+}
+
+#world-navigation-sidebar hr {
+  background: rgba(216, 174, 71, 0.35);
+  height: 1px;
+  margin: 12px 0;
+}
+
+#world-navigation-sidebar hr::after {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   14. INFOBULLES (TOOLTIPS)  vers  COURONNE STATBLOCK PROPRE AU-DESSUS DU CADRE
+   -------------------------------------------------------------------------- */
+.tooltipster-sidetip.tooltipster-light .tooltipster-box,
+.tooltipster-base .tooltipster-box {
+  position: relative !important;
+  background: #e6d6c3 !important;
+  border: none !important;
+  border-left: 1.5px solid var(--colorStatBorder) !important;
+  border-right: 1.5px solid var(--colorStatBorder) !important;
+  border-bottom: 2.5px solid var(--colorBrassDark) !important;
+  border-radius: 2px !important;
+  box-shadow: 0 10px 26px rgba(10, 18, 15, 0.48) !important;
+  overflow: visible !important;
+}
+
+/* Fioriture Heliana teintée en vert chasseur, placée au-dessus du cadre */
+.tooltipster-sidetip.tooltipster-light:not(.tooltipster-bottom) .tooltipster-box::before,
+.tooltipster-base:not(.tooltipster-bottom) .tooltipster-box::before {
+  content: attr(data-x);
+  position: absolute;
+  top: -15px;
+  left: -1.5px;
+  right: -1.5px;
+  height: 18px;
+  background-image: url(https://media.dndbeyond.com/compendium-images/hgtmh/ui/stat-block-header.png);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  filter: hue-rotate(150deg) saturate(2.1) brightness(0.76);
+  pointer-events: none;
+}
+
+.tooltipster-sidetip.tooltipster-light.tooltipster-bottom .tooltipster-box {
+  border-top: 2.5px solid var(--colorBrassDark) !important;
+  border-bottom: none !important;
+}
+
+.tooltipster-sidetip.tooltipster-light.tooltipster-bottom .tooltipster-box::before {
+  content: attr(data-x);
+  position: absolute;
+  bottom: -15px;
+  left: -1.5px;
+  right: -1.5px;
+  height: 18px;
+  background-image: url(https://media.dndbeyond.com/compendium-images/hgtmh/ui/stat-block-header.png);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  transform: scaleY(-1);
+  filter: hue-rotate(150deg) saturate(2.1) brightness(0.76);
+  pointer-events: none;
+}
+
+.tooltipster-sidetip.tooltipster-light .tooltipster-content,
+.tooltipster-base .tooltipster-content {
+  color: var(--colorInk) !important;
+  font-family: var(--fontClassic) !important;
+  font-size: 13.5px !important;
+  line-height: 1.48 !important;
+  padding: 12px 14px !important;
+}
+
+.tooltipster-content h1,
+.tooltipster-content h2,
+.tooltipster-content h3,
+.tooltipster-content h4 {
+  font-family: var(--fontClassic) !important;
+  font-size: 16.5px !important;
+  font-weight: 800 !important;
+  color: var(--colorHunterDeep) !important;
+  text-shadow: none !important;
+  background: none !important;
+  border: none !important;
+  border-bottom: 2px solid var(--colorBrass) !important;
+  padding: 0 0 4px 0 !important;
+  margin: 0 0 8px 0 !important;
+  width: 100% !important;
+}
+
+.tooltipster-content h2::before {
+  content: none !important;
+  display: none !important;
+}
+
+.tooltipster-sidetip.tooltipster-light .tooltipster-arrow-background {
+  border-top-color: #d6c4b4 !important;
+  border-bottom-color: #ebe0d2 !important;
+}
+
+.tooltipster-sidetip.tooltipster-light .tooltipster-arrow-border {
+  border-top-color: var(--colorBrass) !important;
+  border-bottom-color: var(--colorLeather) !important;
+}
+
+.tooltip-inner {
+  background-color: var(--colorHunterDark) !important;
+  color: var(--colorCreamFull) !important;
+  border: 1.5px solid var(--colorBrass) !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  font-family: var(--fontClassic);
+  font-size: 13px;
+  padding: 7px 12px;
+}
+
+.tooltip.top .tooltip-arrow { border-top-color: var(--colorBrass) !important; }
+.tooltip.bottom .tooltip-arrow { border-bottom-color: var(--colorBrass) !important; }
+.tooltip.left .tooltip-arrow { border-left-color: var(--colorBrass) !important; }
+.tooltip.right .tooltip-arrow { border-right-color: var(--colorBrass) !important; }
+
+/* --------------------------------------------------------------------------
+   15. TIMELINES AVEC FIORITURES HELIANA  et  DATES EN POLICE QUOTE
+   Structure WA : ul.timeline, div.tl-circ, .timeline-panel, .milestone-panel
+   -------------------------------------------------------------------------- */
+.user-css .timeline::before {
+  background: linear-gradient(180deg, var(--colorBrassDark) 0%, var(--colorGreen) 50%, var(--colorBrassDark) 100%) !important;
+  width: 3px !important;
+}
+
+.user-css .timeline li .tl-circ,
+.user-css .timeline li .timeline-badge {
+  background-color: var(--colorGreen) !important;
+  border: 2.5px solid var(--colorBrassLight) !important;
+  box-shadow: 0 0 0 3px var(--colorHunterDark), 0 3px 8px rgba(0, 0, 0, 0.35);
+  transform: rotate(45deg);
+  border-radius: 2px !important;
+}
+
+.user-css .timeline li.major .tl-circ {
+  background-color: var(--colorCedarDark) !important;
+  border-color: var(--colorBrassLight) !important;
+}
+
+.user-css .timeline li.important .tl-circ {
+  background-color: var(--colorBrass) !important;
+  border-color: var(--colorHunterDark) !important;
+}
+
+/* Cartes d événements  et  jalons avec fioritures vertes PLACÉES AU-DESSUS ET EN-DESSOUS via .tl-section */
+.user-css .timeline li .timeline-panel,
+.user-css .timeline .milestone,
+.user-css .timeline .milestone-panel {
+  position: relative !important;
+  overflow: visible !important;
+  box-sizing: border-box;
+  width: 42.5%;
+  background-color: var(--colorStatBg) !important;
+  background-image: none !important;
+  color: var(--colorInk) !important;
+  border: none !important;
+  border-left: 1.5px solid rgba(104, 73, 56, 0.55) !important;
+  border-right: 1.5px solid rgba(104, 73, 56, 0.55) !important;
+  border-radius: 0 !important;
+  padding: 16px 18px 16px 18px !important;
+  margin-top: 58px !important;
+  margin-bottom: 24px !important;
+  box-shadow: 0 6px 16px rgba(45, 34, 28, 0.24) !important;
+}
+
+.user-css .timeline .tl-section {
+  position: static !important;
+  padding: 0 !important;
+}
+
+.user-css .timeline .tl-section::before,
+.user-css .timeline .tl-section::after {
+  content: attr(data-x);
+  position: absolute;
+  left: -1.5px;
+  right: -1.5px;
+  height: 21px;
+  background-image: url(https://media.dndbeyond.com/compendium-images/hgtmh/ui/stat-block-header.png);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  filter: hue-rotate(150deg) saturate(2.1) brightness(0.76);
+  pointer-events: none;
+}
+
+.user-css .timeline .tl-section::before {
+  top: -17px;
+}
+
+.user-css .timeline .tl-section::after {
+  bottom: -17px;
+  transform: scaleY(-1);
+}
+
+/* Flèches de connexion latérales harmonisées avec le parchemin */
+.user-css .timeline li .timeline-panel::after {
+  border-left-color: #ccb8a7 !important;
+  border-right-color: #ccb8a7 !important;
+}
+
+.user-css .timeline li .timeline-panel::before {
+  border-left-color: rgba(104, 73, 56, 0.55) !important;
+  border-right-color: rgba(104, 73, 56, 0.55) !important;
+}
+
+.user-css .timeline .header-icon {
+  z-index: 3;
+  background-color: var(--colorHunterDark) !important;
+  border: 3px solid var(--colorBrass) !important;
+  color: var(--colorBrassLight) !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* Dates de chronologie  et  d ères en police des citations (Just Another Hand) */
+.user-css .timeline .history-date,
+.user-css .timeline .history-year,
+.user-css .timeline .history-date strong,
+.user-css .era-header h3,
+.user-css .era-header h3 span {
+  font-family: var(--fontQuote) !important;
+  font-size: 28px !important;
+  font-weight: 400 !important;
+  line-height: 1.1;
+  color: var(--colorBrassDark) !important;
+  border-bottom: none !important;
+  letter-spacing: 0.6px;
+}
+
+.user-css .timeline .history-title {
+  color: var(--colorHunterDeep) !important;
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.user-css .timeline .history-category-name {
+  color: var(--colorBrassDark) !important;
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* --------------------------------------------------------------------------
+   16. ARBRES GÉNÉALOGIQUES (FAMILY TREES - COULEUR UNIE PAR GÉNÉRATION)
+   DOM réel WA (Rhea) : .character-greatgrandparent, .character-grandparent,
+   .character-parent, .main-character, .character-sibling, .character-spouse,
+   .character-child, .character-grandchild
+   -------------------------------------------------------------------------- */
+.user-css .rhea-family-tree {
+  --rootNodeBg: rgba(214, 196, 180, 0.25);
+  --rootNodeBorder: 2px solid #004734;
+  --lineWidth: 2.5px;
+  --lineColor: #3c261d;
+  --characterLabelBg: #006e51;
+  --characterNameBorder: 1.5px solid #d8ae47;
+  --characterNameColor: #ffffff;
+  --characterHonorificColor: #edd082;
+  --characterDatesColor: #efe5d8;
+  --characterRelationshipCardBg: #1a1310;
+  --characterRelationshipCardColor: #f8f1e4;
+}
+
+/* Lignes de liaison foncées et bien visibles */
+.user-css .rhea-family-tree svg path {
+  stroke: #3c261d !important;
+  stroke-width: 2.5px;
+}
+
+/* Cartes 100% opaques pour empêcher .character-relationship (top:-30px) de traverser le nom */
+.user-css .rhea-family-tree .rhea-character-node .character-label {
+  position: relative !important;
+  z-index: 200 !important;
+  min-width: 96px;
+  padding: 5px 8px !important;
+  font-size: 12px !important;
+  border-radius: 4px !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.30);
+}
+
+/* Carte de parenté cachée au repos pour zéro chevauchement, visible au survol sous la carte */
+.user-css .rhea-family-tree .rhea-character-node .character-relationship {
+  opacity: 0;
+  top: -30px;
+  z-index: -1;
+  border-radius: 0 0 4px 4px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  transition: top 0.2s ease, opacity 0.2s ease;
+}
+
+.user-css .rhea-family-tree .rhea-character-node:hover .character-relationship {
+  opacity: 1;
+  top: 2px;
+  z-index: 210;
+}
+
+/* --- Dégradé visuel d une génération à l autre (couleurs unies issues de #28800) --- */
+
+/* Génération -3 : Arrière-grands-parents (Cèdre royal sombre) */
+.user-css .rhea-family-tree .rhea-character-node.character-greatgrandparent .character-label {
+  background: #6e2e2e !important;
+  border: 2px solid var(--colorBrass) !important;
+}
+.user-css .rhea-family-tree .rhea-character-node.character-greatgrandparent .character-name,
+.user-css .rhea-family-tree .rhea-character-node.character-greatgrandparent .character-name a,
+.user-css .rhea-family-tree .rhea-character-node.character-greatgrandparent .character-life,
+.user-css .rhea-family-tree .rhea-character-node.character-greatgrandparent .character-title {
+  color: #faf3e6 !important;
+}
+
+/* Génération -2 : Grands-parents (Cèdre rouge #ad5d5d) */
+.user-css .rhea-family-tree .rhea-character-node.character-grandparent .character-label {
+  background: #9c4747 !important;
+  border: 2px solid var(--colorBrassLight) !important;
+}
+.user-css .rhea-family-tree .rhea-character-node.character-grandparent .character-name,
+.user-css .rhea-family-tree .rhea-character-node.character-grandparent .character-name a,
+.user-css .rhea-family-tree .rhea-character-node.character-grandparent .character-life,
+.user-css .rhea-family-tree .rhea-character-node.character-grandparent .character-title {
+  color: #ffffff !important;
+}
+
+/* Génération -1 : Parents (Laiton / Or ambré #d8ae47) */
+.user-css .rhea-family-tree .rhea-character-node.character-parent .character-label {
+  background: #d8ae47 !important;
+  border: 2px solid var(--colorLeather) !important;
+}
+.user-css .rhea-family-tree .rhea-character-node.character-parent .character-name,
+.user-css .rhea-family-tree .rhea-character-node.character-parent .character-name a,
+.user-css .rhea-family-tree .rhea-character-node.character-parent .character-life,
+.user-css .rhea-family-tree .rhea-character-node.character-parent .character-title {
+  color: #1a1310 !important;
+}
+
+/* Génération 0 : Personnage principal (Vert forêt profond #004734) */
+.user-css .rhea-family-tree .rhea-character-node.main-character .character-label {
+  background: #004734 !important;
+  border: 2px solid var(--colorBrassLight) !important;
+  box-shadow: 0 0 0 2px #002b20, 0 4px 12px rgba(0, 0, 0, 0.38);
+}
+.user-css .rhea-family-tree .rhea-character-node.main-character .character-name,
+.user-css .rhea-family-tree .rhea-character-node.main-character .character-name a,
+.user-css .rhea-family-tree .rhea-character-node.main-character .character-life,
+.user-css .rhea-family-tree .rhea-character-node.main-character .character-title {
+  color: #faf3e6 !important;
+}
+
+/* Génération 0 : Fratrie  et  Époux/se (Vert émeraude #006e51) */
+.user-css .rhea-family-tree .rhea-character-node.character-sibling .character-label,
+.user-css .rhea-family-tree .rhea-character-node.character-spouse .character-label {
+  background: #006e51 !important;
+  border: 2px solid var(--colorBrass) !important;
+}
+.user-css .rhea-family-tree .rhea-character-node.character-sibling .character-name,
+.user-css .rhea-family-tree .rhea-character-node.character-sibling .character-name a,
+.user-css .rhea-family-tree .rhea-character-node.character-sibling .character-life,
+.user-css .rhea-family-tree .rhea-character-node.character-sibling .character-title,
+.user-css .rhea-family-tree .rhea-character-node.character-spouse .character-name,
+.user-css .rhea-family-tree .rhea-character-node.character-spouse .character-name a,
+.user-css .rhea-family-tree .rhea-character-node.character-spouse .character-life,
+.user-css .rhea-family-tree .rhea-character-node.character-spouse .character-title {
+  color: #ffffff !important;
+}
+
+/* Génération +1 : Enfants (Ardoise sauge #9dafaf) */
+.user-css .rhea-family-tree .rhea-character-node.character-child .character-label {
+  background: #9dafaf !important;
+  border: 2px solid var(--colorHunterDeep) !important;
+}
+.user-css .rhea-family-tree .rhea-character-node.character-child .character-name,
+.user-css .rhea-family-tree .rhea-character-node.character-child .character-name a,
+.user-css .rhea-family-tree .rhea-character-node.character-child .character-life,
+.user-css .rhea-family-tree .rhea-character-node.character-child .character-title {
+  color: #131b1a !important;
+}
+
+/* Génération +2 : Petits-enfants (Parchemin clair) */
+.user-css .rhea-family-tree .rhea-character-node.character-grandchild .character-label {
+  background: #ebd9c5 !important;
+  border: 2px solid var(--colorGreen) !important;
+}
+.user-css .rhea-family-tree .rhea-character-node.character-grandchild .character-name,
+.user-css .rhea-family-tree .rhea-character-node.character-grandchild .character-name a,
+.user-css .rhea-family-tree .rhea-character-node.character-grandchild .character-life,
+.user-css .rhea-family-tree .rhea-character-node.character-grandchild .character-title {
+  color: #1a1310 !important;
+}
+
+.user-css .rhea-family-tree .rhea-character-node .character-name,
+.user-css .rhea-family-tree .rhea-character-node .character-name a {
+  font-weight: 800 !important;
+  font-style: normal !important;
+}
+
+.user-css .rhea-family-tree .rhea-character-node .character-name a:hover {
+  text-decoration: underline !important;
+}
+
+/* OrgTree / arbres imbriqués : couleur unie distincte par niveau */
+.user-css .orgtree ul li a {
+  background: #6e2e2e !important;
+  color: #faf3e6 !important;
+  border: 2px solid var(--colorBrass) !important;
+  font-weight: 800;
+  font-style: normal;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.user-css .orgtree ul ul li a {
+  background: #d8ae47 !important;
+  color: #1a1310 !important;
+  border: 2px solid var(--colorLeather) !important;
+  font-weight: 800;
+  font-style: normal;
+}
+
+.user-css .orgtree ul ul ul li a {
+  background: #006e51 !important;
+  color: #ffffff !important;
+  border: 2px solid var(--colorBrassLight) !important;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.user-css .orgtree ul ul ul ul li a {
+  background: #9dafaf !important;
+  color: #131b1a !important;
+  border: 2px solid var(--colorHunterDeep) !important;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.user-css .orgtree li a:hover {
+  filter: brightness(1.08);
+}
+
+.user-css .orgtree li::before,
+.user-css .orgtree li::after,
+.user-css .orgtree ul ul::before {
+  border-color: #3c261d !important;
+}
+
+/* --------------------------------------------------------------------------
+   17. ONGLETS, COMMENTAIRES, CARTES  et  SCROLLBARS
+   -------------------------------------------------------------------------- */
+.user-css .nav-tabs {
+  border-bottom: 2px solid var(--colorBrass);
+  margin-bottom: 16px;
+}
+
+.user-css .nav-tabs li a,
+.user-css .nav-tabs .nav-link {
+  color: var(--colorHunterDeep);
+  font-style: normal;
+  font-weight: 700;
+  border-radius: 4px 4px 0 0;
+}
+
+.user-css .nav-tabs li.active a,
+.user-css .nav-tabs .nav-link.active {
+  background-color: var(--colorHunterDeep) !important;
+  color: var(--colorCreamFull) !important;
+  border: 1.5px solid var(--colorBrass) !important;
+  border-bottom-color: transparent !important;
+}
+
+.user-css .comment-box {
+  background: var(--colorStatBg);
+  border: 1px solid rgba(104, 73, 56, 0.45);
+  border-left: 4px solid var(--colorGreen);
+  border-radius: 4px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.user-css .map-box {
+  border: 2px solid var(--colorBrass);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #261f1b; }
+::-webkit-scrollbar-thumb { background: var(--colorGreen); border: 1px solid var(--colorBrass); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: var(--colorBrass); }
+
+/* --------------------------------------------------------------------------
+   18. blocs GRANDMASTER PERSONNALISÉS  et  CLASSES DE TAGS
+   Usage BBCode : [blocs:quote-portrait], [blocs:deity-box],
+                  [blocs:statblock], [blocs:item-card],
+                  [blocs:dead-portrait], [blocs:crest-frame]
+   -------------------------------------------------------------------------- */
+
+/* 18.1 CITATION AVEC PORTRAIT FIXE A GAUCHE : classes quote-portrait et quote-dead */
+.user-css .quote-portrait,
+.user-css .quote-dead {
+  position: relative;
+  z-index: 1;
+  min-height: 132px;
+  padding: 26px 24px 20px 138px !important;
+  margin: 22px 6px !important;
+  border: none !important;
+  font-family: var(--fontQuote) !important;
+  font-size: 27px;
+  line-height: 1.32;
+  color: var(--colorInk);
+  box-sizing: border-box;
+}
+
+.user-css .quote-portrait::before,
+.user-css .quote-dead::before {
+  content: attr(data-x);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-style: solid !important;
+  border-color: transparent !important;
+  border-width: 24px 14px 12px 26px !important;
+  border-image-source: url(https://www.worldanvil.com/uploads/images/9a4f6b49fdfb732435010ed510fed9bc.png) !important;
+  border-image-slice: 350 150 120 360 !important;
+  border-image-repeat: stretch !important;
+  filter: hue-rotate(164deg) saturate(2.1) brightness(0.76);
+}
+
+.user-css .quote-portrait:has(.row),
+.user-css .quote-dead:has(.row) {
+  padding-left: 26px !important;
+}
+
+.user-css .quote-portrait .user-css-image-thumbnail,
+.user-css .quote-dead .user-css-image-thumbnail {
+  position: absolute !important;
+  left: 22px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 96px !important;
+  height: 96px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  z-index: 2;
+}
+
+.user-css .quote-portrait:has(.row) .user-css-image-thumbnail,
+.user-css .quote-dead:has(.row) .user-css-image-thumbnail {
+  position: relative !important;
+  left: auto !important;
+  top: auto !important;
+  transform: none !important;
+  margin: 0 auto !important;
+}
+
+.user-css .quote-portrait img,
+.user-css .quote-dead img {
+  width: 96px !important;
+  height: 96px !important;
+  min-width: 96px !important;
+  max-width: 96px !important;
+  min-height: 96px !important;
+  max-height: 96px !important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
+  border: 2.5px solid var(--colorBrass) !important;
+  box-shadow: 0 0 0 2px var(--colorHunterDeep), 0 4px 10px rgba(0, 0, 0, 0.30) !important;
+}
+
+.user-css .quote-portrait.dead img,
+.user-css .quote-dead img {
+  filter: grayscale(92%) sepia(24%) contrast(1.06) brightness(0.86) !important;
+  border-color: #2f2723 !important;
+  box-shadow: 0 0 0 2px #1a1310, 0 4px 10px rgba(0, 0, 0, 0.45) !important;
+}
+
+.user-css .quote-portrait .artist-credits,
+.user-css .quote-dead .artist-credits {
+  display: none !important;
+}
+
+.user-css .quote-portrait blockquote,
+.user-css .quote-dead blockquote {
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: inherit !important;
+}
+
+.user-css .quote-portrait blockquote::before,
+.user-css .quote-dead blockquote::before {
+  content: none !important;
+  display: none !important;
+}
+
+.user-css .quote-portrait p,
+.user-css .quote-portrait span:not(.author),
+.user-css .quote-portrait div:not(.author),
+.user-css .quote-dead p,
+.user-css .quote-dead span:not(.author),
+.user-css .quote-dead div:not(.author) {
+  font-family: var(--fontQuote) !important;
+  font-size: 27px;
+  line-height: 1.32;
+}
+
+.user-css .quote-portrait .author,
+.user-css .quote-dead .author {
+  display: block !important;
+  font-family: var(--fontClassic) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  font-style: normal !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.8px !important;
+  text-align: right !important;
+  margin-top: 8px !important;
+  color: var(--colorBrassDark) !important;
+}
+
+/* 18.2 PRÉSENTATION DE DIVINITÉ (IMAGE VERTICALE + NOM + DOMAINE) : [blocs:deity-box] */
+.user-css .deity-box {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+  background: linear-gradient(135deg, rgba(214, 196, 180, 0.94) 0%, rgba(190, 168, 150, 0.95) 100%);
+  border-left: 1.5px solid var(--colorStatBorder);
+  border-right: 1.5px solid var(--colorStatBorder);
+  padding: 24px 20px;
+  margin: 40px 4px;
+  box-shadow: 0 8px 22px rgba(28, 18, 14, 0.32);
+}
+
+.user-css .deity-box .row {
+  flex: 1 1 100%;
+  width: 100%;
+  margin: 0;
+}
+
+.user-css .deity-box::before,
+.user-css .deity-box::after {
+  content: attr(data-x);
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  height: 22px;
+  background-image: url(https://media.dndbeyond.com/compendium-images/hgtmh/ui/stat-block-header.png);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  filter: hue-rotate(150deg) saturate(2.1) brightness(0.76);
+  pointer-events: none;
+}
+
+.user-css .deity-box::before { top: -18px; }
+.user-css .deity-box::after { bottom: -18px; transform: scaleY(-1); }
+
+.user-css .deity-box .deity-art,
+.user-css .deity-box .row .col-md-4,
+.user-css .deity-box .row .col-md-5,
+.user-css .deity-box .user-css-image-thumbnail {
+  flex: 0 0 210px;
+  max-width: 210px;
+  padding: 0 !important;
+}
+
+.user-css .deity-box img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  border: 2.5px solid var(--colorBrass);
+  box-shadow: 0 0 0 2px var(--colorHunterDark), 0 6px 14px rgba(0, 0, 0, 0.32);
+  border-radius: 3px;
+}
+
+.user-css .deity-box .deity-info {
+  flex: 1 1 auto;
+}
+
+.user-css .deity-box h3 {
+  font-family: var(--fontClassic);
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--colorHunterDeep);
+  border-bottom: 2.5px solid var(--colorBrass);
+  margin-top: 0;
+}
+
+/* 18.3 STATBLOCK D et D 5.5e  et  FICHE D OBJET HELIANA : [blocs:statblock] / [blocs:item-card] */
+.user-css .statblock,
+.user-css .item-card {
+  position: relative;
+  background-color: var(--colorStatBg);
+  border-left: 1.5px solid var(--colorStatBorder);
+  border-right: 1.5px solid var(--colorStatBorder);
+  padding: 24px 20px;
+  margin: 40px 4px;
+  box-shadow: 0 6px 18px rgba(38, 26, 20, 0.28);
+}
+
+.user-css .item-card {
+  background-color: rgba(226, 211, 196, 0.94);
+  border-left-color: var(--colorGreen);
+  border-right-color: var(--colorGreen);
+}
+
+.user-css .statblock::before,
+.user-css .statblock::after {
+  content: attr(data-x);
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  height: 22px;
+  background-image: url(https://media.dndbeyond.com/compendium-images/hgtmh/ui/stat-block-header.png);
+  background-size: 100% 100%;
+  filter: hue-rotate(150deg) saturate(2.1) brightness(0.76);
+  pointer-events: none;
+}
+
+.user-css .statblock::before { top: -18px; }
+.user-css .statblock::after { bottom: -18px; transform: scaleY(-1); }
+
+.user-css .item-card::before,
+.user-css .item-card::after {
+  content: attr(data-x);
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  height: 19px;
+  background-image: url(https://media.dndbeyond.com/compendium-images/hgtmh/ui/helianas-sidebar.png);
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+
+.user-css .item-card::before { top: -17px; }
+.user-css .item-card::after { bottom: -17px; transform: scaleY(-1); }
+
+/* 18.4 PERSONNAGES DÉCÉDÉS (TAG DE L ARTICLE OU blocs .dead-portrait) */
+.user-css.tag-mort .user-css-image-thumbnail:not(.quote-portrait .user-css-image-thumbnail):not(.crest-frame .user-css-image-thumbnail),
+.user-css.tag-decede .user-css-image-thumbnail:not(.quote-portrait .user-css-image-thumbnail):not(.crest-frame .user-css-image-thumbnail),
+.user-css.tag-dead .user-css-image-thumbnail:not(.quote-portrait .user-css-image-thumbnail):not(.crest-frame .user-css-image-thumbnail),
+.user-css .dead-portrait {
+  position: relative;
+}
+
+.user-css.tag-mort .user-css-image-thumbnail img,
+.user-css.tag-decede .user-css-image-thumbnail img,
+.user-css.tag-dead .user-css-image-thumbnail img,
+.user-css .dead-portrait img {
+  filter: grayscale(88%) sepia(25%) contrast(1.05) brightness(0.90);
+  border: 2px solid #2b2320;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.user-css.tag-mort .user-css-image-thumbnail::after,
+.user-css.tag-decede .user-css-image-thumbnail::after,
+.user-css.tag-dead .user-css-image-thumbnail::after,
+.user-css .dead-portrait::after {
+  content: attr(data-x);
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 22px;
+  background-color: #1a1310;
+  background-image:
+    linear-gradient(90deg, transparent 43%, #edd082 43%, #edd082 57%, transparent 57%),
+    linear-gradient(0deg, transparent 54%, #edd082 54%, #edd082 68%, transparent 68%);
+  background-size: 14px 16px, 14px 16px;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 1.5px solid var(--colorBrass);
+  border-radius: 3px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+/* Ne jamais griser ni marquer IN MEMORIAM les portraits dans les citations (sauf classe [blocs:quote-portrait dead]) ou blasons */
+.user-css .quote-portrait:not(.dead) img,
+.user-css .crest-frame img {
+  filter: none !important;
+}
+
+.user-css .quote-portrait .user-css-image-thumbnail::after,
+.user-css .quote-dead .user-css-image-thumbnail::after,
+.user-css .crest-frame .user-css-image-thumbnail::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* 18.5 CADRE HÉRALDIQUE  et  BLASONS OFFICIELS DE SAGRAS PAR TAG (MULTI-BLASONS) */
+.user-css .crest-frame {
+  display: inline-block;
+  padding: 8px;
+  background: transparent;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.32));
+}
+
+.user-css {
+  --bw: 60px;
+  --bstep: 69px;
+  --bhstep: 34.5px;
+  --brow: 94px;
+}
+
+/* Attribution des variables de blasons par tag de royaume ou faction */
+.user-css[class*=tag-ankh_dekhet],
+.user-css[class*=tag-ankh-dekhet] { --n01: 1; --b01: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/229fd38710a8d2950c58bdfa543ede11.png); --sz01: var(--bw) auto; }
+.user-css[class*=tag-astheryn] { --n02: 1; --b02: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/c5bfe6d9dc8fe3e6b9b73db09bf5c812.png); --sz02: var(--bw) auto; }
+.user-css[class*=tag-bellyre] { --n03: 1; --b03: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/2e4a2fd1137213b0531b09198e00cd54.png); --sz03: var(--bw) auto; }
+.user-css[class*=tag-biru] { --n04: 1; --b04: url(https://wa-cdn.nyc3.cdn.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/87134ac91c5011a03e0fdab93134da24.png); --sz04: var(--bw) auto; }
+.user-css[class*=tag-brumelune] { --n05: 1; --b05: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/528792f780d63c28f1f84ed89f5c293b.png); --sz05: var(--bw) auto; }
+.user-css[class*=tag-edrin] { --n06: 1; --b06: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/277697fba28c77bcd46cfd401ca09b51.png); --sz06: var(--bw) auto; }
+.user-css[class*=tag-elunys] { --n07: 1; --b07: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/17ede3f0e8c6792b272f21ce8390fbaa.png); --sz07: var(--bw) auto; }
+.user-css[class*=tag-gyn_run],
+.user-css[class*=tag-gyn-run] { --n08: 1; --b08: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/fa4e576b1a4c6da580b304e242107926.png); --sz08: var(--bw) auto; }
+.user-css[class*=tag-hassaphanim] { --n09: 1; --b09: url(https://wa-cdn.nyc3.cdn.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/15eddae08c869310187f14743d2ae610.png); --sz09: var(--bw) auto; }
+.user-css[class*=tag-helegendor] { --n10: 1; --b10: url(https://wa-cdn.nyc3.cdn.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/f4414e743ab230d5c43b72b567bbdfe7.png); --sz10: var(--bw) auto; }
+.user-css[class*=tag-mina] { --n11: 1; --b11: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/31f347f3ea6659d2a6ba9a6c8dd0fffe.png); --sz11: var(--bw) auto; }
+.user-css[class*=tag-nyfanora] { --n12: 1; --b12: url(https://wa-cdn.nyc3.cdn.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/8e4c1c49685bbbea97e0aa343c4d039a.png); --sz12: var(--bw) auto; }
+.user-css[class*=tag-saelfoor] { --n13: 1; --b13: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/1b4a7454cf34425e7d34f5d07cb2592e.png); --sz13: var(--bw) auto; }
+.user-css[class*=tag-ther_gurum],
+.user-css[class*=tag-ther-gurum] { --n14: 1; --b14: url(https://wa-cdn.nyc3.cdn.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/27bf73db91805a656ab43f0d75aaa566.png); --sz14: var(--bw) auto; }
+.user-css[class*=tag-vectorat] { --n15: 1; --b15: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/f8c73a1bfdf9261d991ff38c003ec36e.png); --sz15: var(--bw) auto; }
+.user-css[class*=tag-dardarihm] { --n16: 1; --b16: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/4adc116c106b8c532421d9da762c3b86.png); --sz16: var(--bw) auto; }
+.user-css[class*=tag-bouclier_nocturne],
+.user-css[class*=tag-bouclier-nocturne] { --n17: 1; --b17: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/2d78b709125b99e10e4062f6d7394a78.png); --sz17: var(--bw) auto; }
+.user-css[class*=tag-inquisition_arcanique],
+.user-css[class*=tag-inquisition-arcanique] { --n18: 1; --b18: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/24e4ed01379caf28dff259b0d1aaf647.png); --sz18: var(--bw) auto; }
+.user-css[class*=tag-korndim] { --n19: 1; --b19: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/f8a175613a13ab174e8882842185d1da.png); --sz19: var(--bw) auto; }
+.user-css[class*=tag-oreade] { --n20: 1; --b20: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/cbecc3f6d8f1eed6e899bb66954df88c.png); --sz20: var(--bw) auto; }
+.user-css[class*=tag-safri] { --n21: 1; --b21: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/f3479cd9e1ae18b57547288cf77b7303.png); --sz21: var(--bw) auto; }
+.user-css[class*=tag-sororite_boisclaire],
+.user-css[class*=tag-sororite-boisclaire] { --n22: 1; --b22: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/b69e91b39d32bab5f7479eb1456bcb33.png); --sz22: var(--bw) auto; }
+.user-css[class*=tag-spidafet] { --n23: 1; --b23: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/54031b07d51185d10e351c25adb3338d.png); --sz23: var(--bw) auto; }
+.user-css[class*=tag-vivelaine] { --n24: 1; --b24: url(https://wa-cdn.nyc3.cdn.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/7374b899606e6a15463f6ba4b9a3888a.png); --sz24: var(--bw) auto; }
+
+/* Affichage simultané et centré de TOUS les blasons actifs au-dessus du sidebar top / portrait */
+.user-css[class*=tag-ankh_dekhet] .article-content-right::before,
+.user-css[class*=tag-ankh-dekhet] .article-content-right::before,
+.user-css[class*=tag-astheryn] .article-content-right::before,
+.user-css[class*=tag-bellyre] .article-content-right::before,
+.user-css[class*=tag-biru] .article-content-right::before,
+.user-css[class*=tag-brumelune] .article-content-right::before,
+.user-css[class*=tag-edrin] .article-content-right::before,
+.user-css[class*=tag-elunys] .article-content-right::before,
+.user-css[class*=tag-gyn_run] .article-content-right::before,
+.user-css[class*=tag-gyn-run] .article-content-right::before,
+.user-css[class*=tag-hassaphanim] .article-content-right::before,
+.user-css[class*=tag-helegendor] .article-content-right::before,
+.user-css[class*=tag-mina] .article-content-right::before,
+.user-css[class*=tag-nyfanora] .article-content-right::before,
+.user-css[class*=tag-saelfoor] .article-content-right::before,
+.user-css[class*=tag-ther_gurum] .article-content-right::before,
+.user-css[class*=tag-ther-gurum] .article-content-right::before,
+.user-css[class*=tag-vectorat] .article-content-right::before,
+.user-css[class*=tag-dardarihm] .article-content-right::before,
+.user-css[class*=tag-bouclier_nocturne] .article-content-right::before,
+.user-css[class*=tag-bouclier-nocturne] .article-content-right::before,
+.user-css[class*=tag-inquisition_arcanique] .article-content-right::before,
+.user-css[class*=tag-inquisition-arcanique] .article-content-right::before,
+.user-css[class*=tag-korndim] .article-content-right::before,
+.user-css[class*=tag-oreade] .article-content-right::before,
+.user-css[class*=tag-safri] .article-content-right::before,
+.user-css[class*=tag-sororite_boisclaire] .article-content-right::before,
+.user-css[class*=tag-sororite-boisclaire] .article-content-right::before,
+.user-css[class*=tag-spidafet] .article-content-right::before,
+.user-css[class*=tag-vivelaine] .article-content-right::before {
+  content: attr(data-x);
+  display: block;
+  width: 100%;
+  --s01: var(--n01, 0);
+  --r01: 0;
+  --x01: calc(50% - (min(4, var(--bt)) - 1) * var(--bhstep));
+  --y01: 0px;
+  --s02: calc(var(--s01) + var(--n02, 0));
+  --r02: round(down, var(--s01) / 4, 1);
+  --x02: calc(50% - (min(4, var(--bt) - var(--r02) * 4) - 1) * var(--bhstep) + (var(--s01) - var(--r02) * 4) * var(--bstep));
+  --y02: calc(var(--r02) * var(--brow));
+  --s03: calc(var(--s02) + var(--n03, 0));
+  --r03: round(down, var(--s02) / 4, 1);
+  --x03: calc(50% - (min(4, var(--bt) - var(--r03) * 4) - 1) * var(--bhstep) + (var(--s02) - var(--r03) * 4) * var(--bstep));
+  --y03: calc(var(--r03) * var(--brow));
+  --s04: calc(var(--s03) + var(--n04, 0));
+  --r04: round(down, var(--s03) / 4, 1);
+  --x04: calc(50% - (min(4, var(--bt) - var(--r04) * 4) - 1) * var(--bhstep) + (var(--s03) - var(--r04) * 4) * var(--bstep));
+  --y04: calc(var(--r04) * var(--brow));
+  --s05: calc(var(--s04) + var(--n05, 0));
+  --r05: round(down, var(--s04) / 4, 1);
+  --x05: calc(50% - (min(4, var(--bt) - var(--r05) * 4) - 1) * var(--bhstep) + (var(--s04) - var(--r05) * 4) * var(--bstep));
+  --y05: calc(var(--r05) * var(--brow));
+  --s06: calc(var(--s05) + var(--n06, 0));
+  --r06: round(down, var(--s05) / 4, 1);
+  --x06: calc(50% - (min(4, var(--bt) - var(--r06) * 4) - 1) * var(--bhstep) + (var(--s05) - var(--r06) * 4) * var(--bstep));
+  --y06: calc(var(--r06) * var(--brow));
+  --s07: calc(var(--s06) + var(--n07, 0));
+  --r07: round(down, var(--s06) / 4, 1);
+  --x07: calc(50% - (min(4, var(--bt) - var(--r07) * 4) - 1) * var(--bhstep) + (var(--s06) - var(--r07) * 4) * var(--bstep));
+  --y07: calc(var(--r07) * var(--brow));
+  --s08: calc(var(--s07) + var(--n08, 0));
+  --r08: round(down, var(--s07) / 4, 1);
+  --x08: calc(50% - (min(4, var(--bt) - var(--r08) * 4) - 1) * var(--bhstep) + (var(--s07) - var(--r08) * 4) * var(--bstep));
+  --y08: calc(var(--r08) * var(--brow));
+  --s09: calc(var(--s08) + var(--n09, 0));
+  --r09: round(down, var(--s08) / 4, 1);
+  --x09: calc(50% - (min(4, var(--bt) - var(--r09) * 4) - 1) * var(--bhstep) + (var(--s08) - var(--r09) * 4) * var(--bstep));
+  --y09: calc(var(--r09) * var(--brow));
+  --s10: calc(var(--s09) + var(--n10, 0));
+  --r10: round(down, var(--s09) / 4, 1);
+  --x10: calc(50% - (min(4, var(--bt) - var(--r10) * 4) - 1) * var(--bhstep) + (var(--s09) - var(--r10) * 4) * var(--bstep));
+  --y10: calc(var(--r10) * var(--brow));
+  --s11: calc(var(--s10) + var(--n11, 0));
+  --r11: round(down, var(--s10) / 4, 1);
+  --x11: calc(50% - (min(4, var(--bt) - var(--r11) * 4) - 1) * var(--bhstep) + (var(--s10) - var(--r11) * 4) * var(--bstep));
+  --y11: calc(var(--r11) * var(--brow));
+  --s12: calc(var(--s11) + var(--n12, 0));
+  --r12: round(down, var(--s11) / 4, 1);
+  --x12: calc(50% - (min(4, var(--bt) - var(--r12) * 4) - 1) * var(--bhstep) + (var(--s11) - var(--r12) * 4) * var(--bstep));
+  --y12: calc(var(--r12) * var(--brow));
+  --s13: calc(var(--s12) + var(--n13, 0));
+  --r13: round(down, var(--s12) / 4, 1);
+  --x13: calc(50% - (min(4, var(--bt) - var(--r13) * 4) - 1) * var(--bhstep) + (var(--s12) - var(--r13) * 4) * var(--bstep));
+  --y13: calc(var(--r13) * var(--brow));
+  --s14: calc(var(--s13) + var(--n14, 0));
+  --r14: round(down, var(--s13) / 4, 1);
+  --x14: calc(50% - (min(4, var(--bt) - var(--r14) * 4) - 1) * var(--bhstep) + (var(--s13) - var(--r14) * 4) * var(--bstep));
+  --y14: calc(var(--r14) * var(--brow));
+  --s15: calc(var(--s14) + var(--n15, 0));
+  --r15: round(down, var(--s14) / 4, 1);
+  --x15: calc(50% - (min(4, var(--bt) - var(--r15) * 4) - 1) * var(--bhstep) + (var(--s14) - var(--r15) * 4) * var(--bstep));
+  --y15: calc(var(--r15) * var(--brow));
+  --s16: calc(var(--s15) + var(--n16, 0));
+  --r16: round(down, var(--s15) / 4, 1);
+  --x16: calc(50% - (min(4, var(--bt) - var(--r16) * 4) - 1) * var(--bhstep) + (var(--s15) - var(--r16) * 4) * var(--bstep));
+  --y16: calc(var(--r16) * var(--brow));
+  --s17: calc(var(--s16) + var(--n17, 0));
+  --r17: round(down, var(--s16) / 4, 1);
+  --x17: calc(50% - (min(4, var(--bt) - var(--r17) * 4) - 1) * var(--bhstep) + (var(--s16) - var(--r17) * 4) * var(--bstep));
+  --y17: calc(var(--r17) * var(--brow));
+  --s18: calc(var(--s17) + var(--n18, 0));
+  --r18: round(down, var(--s17) / 4, 1);
+  --x18: calc(50% - (min(4, var(--bt) - var(--r18) * 4) - 1) * var(--bhstep) + (var(--s17) - var(--r18) * 4) * var(--bstep));
+  --y18: calc(var(--r18) * var(--brow));
+  --s19: calc(var(--s18) + var(--n19, 0));
+  --r19: round(down, var(--s18) / 4, 1);
+  --x19: calc(50% - (min(4, var(--bt) - var(--r19) * 4) - 1) * var(--bhstep) + (var(--s18) - var(--r19) * 4) * var(--bstep));
+  --y19: calc(var(--r19) * var(--brow));
+  --s20: calc(var(--s19) + var(--n20, 0));
+  --r20: round(down, var(--s19) / 4, 1);
+  --x20: calc(50% - (min(4, var(--bt) - var(--r20) * 4) - 1) * var(--bhstep) + (var(--s19) - var(--r20) * 4) * var(--bstep));
+  --y20: calc(var(--r20) * var(--brow));
+  --s21: calc(var(--s20) + var(--n21, 0));
+  --r21: round(down, var(--s20) / 4, 1);
+  --x21: calc(50% - (min(4, var(--bt) - var(--r21) * 4) - 1) * var(--bhstep) + (var(--s20) - var(--r21) * 4) * var(--bstep));
+  --y21: calc(var(--r21) * var(--brow));
+  --s22: calc(var(--s21) + var(--n22, 0));
+  --r22: round(down, var(--s21) / 4, 1);
+  --x22: calc(50% - (min(4, var(--bt) - var(--r22) * 4) - 1) * var(--bhstep) + (var(--s21) - var(--r22) * 4) * var(--bstep));
+  --y22: calc(var(--r22) * var(--brow));
+  --s23: calc(var(--s22) + var(--n23, 0));
+  --r23: round(down, var(--s22) / 4, 1);
+  --x23: calc(50% - (min(4, var(--bt) - var(--r23) * 4) - 1) * var(--bhstep) + (var(--s22) - var(--r23) * 4) * var(--bstep));
+  --y23: calc(var(--r23) * var(--brow));
+  --s24: calc(var(--s23) + var(--n24, 0));
+  --r24: round(down, var(--s23) / 4, 1);
+  --x24: calc(50% - (min(4, var(--bt) - var(--r24) * 4) - 1) * var(--bhstep) + (var(--s23) - var(--r24) * 4) * var(--bstep));
+  --y24: calc(var(--r24) * var(--brow));
+  --bt: var(--s24);
+  --rows: round(up, var(--bt) / 4, 1);
+  height: calc(var(--rows) * var(--brow) - 8px);
+  margin-bottom: 14px;
+  background-repeat: no-repeat;
+  background-image:
+    var(--b01, linear-gradient(transparent, transparent)),
+    var(--b02, linear-gradient(transparent, transparent)),
+    var(--b03, linear-gradient(transparent, transparent)),
+    var(--b04, linear-gradient(transparent, transparent)),
+    var(--b05, linear-gradient(transparent, transparent)),
+    var(--b06, linear-gradient(transparent, transparent)),
+    var(--b07, linear-gradient(transparent, transparent)),
+    var(--b08, linear-gradient(transparent, transparent)),
+    var(--b09, linear-gradient(transparent, transparent)),
+    var(--b10, linear-gradient(transparent, transparent)),
+    var(--b11, linear-gradient(transparent, transparent)),
+    var(--b12, linear-gradient(transparent, transparent)),
+    var(--b13, linear-gradient(transparent, transparent)),
+    var(--b14, linear-gradient(transparent, transparent)),
+    var(--b15, linear-gradient(transparent, transparent)),
+    var(--b16, linear-gradient(transparent, transparent)),
+    var(--b17, linear-gradient(transparent, transparent)),
+    var(--b18, linear-gradient(transparent, transparent)),
+    var(--b19, linear-gradient(transparent, transparent)),
+    var(--b20, linear-gradient(transparent, transparent)),
+    var(--b21, linear-gradient(transparent, transparent)),
+    var(--b22, linear-gradient(transparent, transparent)),
+    var(--b23, linear-gradient(transparent, transparent)),
+    var(--b24, linear-gradient(transparent, transparent));
+  background-position:
+    var(--x01) var(--y01),
+    var(--x02) var(--y02),
+    var(--x03) var(--y03),
+    var(--x04) var(--y04),
+    var(--x05) var(--y05),
+    var(--x06) var(--y06),
+    var(--x07) var(--y07),
+    var(--x08) var(--y08),
+    var(--x09) var(--y09),
+    var(--x10) var(--y10),
+    var(--x11) var(--y11),
+    var(--x12) var(--y12),
+    var(--x13) var(--y13),
+    var(--x14) var(--y14),
+    var(--x15) var(--y15),
+    var(--x16) var(--y16),
+    var(--x17) var(--y17),
+    var(--x18) var(--y18),
+    var(--x19) var(--y19),
+    var(--x20) var(--y20),
+    var(--x21) var(--y21),
+    var(--x22) var(--y22),
+    var(--x23) var(--y23),
+    var(--x24) var(--y24);
+  background-size:
+    var(--sz01, 0 0),
+    var(--sz02, 0 0),
+    var(--sz03, 0 0),
+    var(--sz04, 0 0),
+    var(--sz05, 0 0),
+    var(--sz06, 0 0),
+    var(--sz07, 0 0),
+    var(--sz08, 0 0),
+    var(--sz09, 0 0),
+    var(--sz10, 0 0),
+    var(--sz11, 0 0),
+    var(--sz12, 0 0),
+    var(--sz13, 0 0),
+    var(--sz14, 0 0),
+    var(--sz15, 0 0),
+    var(--sz16, 0 0),
+    var(--sz17, 0 0),
+    var(--sz18, 0 0),
+    var(--sz19, 0 0),
+    var(--sz20, 0 0),
+    var(--sz21, 0 0),
+    var(--sz22, 0 0),
+    var(--sz23, 0 0),
+    var(--sz24, 0 0);
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.36));
+  pointer-events: none;
+}
+/* --------------------------------------------------------------------------
+   19. BADGE NSFW  et  RESPONSIVE MOBILE
+   -------------------------------------------------------------------------- */
+.nsfw {
+  background-color: #201210 !important;
+  color: var(--colorCreamFull) !important;
+  border: 2px solid var(--colorBrass);
+}
+
+@media (max-width: 767px) {
+  .user-css .article-title h1,
+  .user-css h1.article-title,
+  .user-css h1.timeline-header,
+    .user-css .col-md-12.article-title h1,
+  .user-css h1.world-title {
+    font-size: clamp(20px, 5.8vw, 26px);
+    line-height: 1.3;
+    overflow-wrap: break-word;
+    padding: 28px 16px;
+  }
+
+  .user-css .article-title h1::before,
+  .user-css h1.article-title::before,
+  .user-css h1.timeline-header::before,
+    .user-css .col-md-12.article-title h1::before,
+  .user-css .article-title h1::after,
+  .user-css h1.article-title::after,
+  .user-css h1.timeline-header::after,
+    .user-css .col-md-12.article-title h1::after {
+    height: 24px;
+    background-size: 100% 88px;
+  }
+
+  .user-css {
+    --bw: 54px;
+    --bstep: 62px;
+    --bhstep: 31px;
+    --brow: 84px;
+  }
+
+  .user-css h1.world-title {
+    padding-bottom: 32px;
+  }
+
+  .user-css h2,
+  .user-css.page-world-homepage h2 {
+    font-size: 20px;
+    padding: 9px 56px 9px 14px;
+  }
+
+  .user-css h2::before,
+  .user-css.page-world-homepage h2::before {
+    border-width: 14px 56px 12px 18px;
+  }
+
+  .user-css .search-form {
+    top: 10px !important;
+    left: 10px !important;
+  }
+
+  .user-css .search-form .typeahead-input {
+    width: 175px;
+    height: 32px;
+    font-size: 12.5px;
+  }
+
+  .user-css:has(#cover) div.backtoworld a,
+  .user-css.page-timeline .nav-strip a {
+    top: 58px !important;
+    left: 10px !important;
+    right: auto !important;
+    padding: 5px 11px !important;
+    font-size: 11.5px !important;
+  }
+
+  .user-css ul.timeline {
+    padding: 16px 4px;
+  }
+
+  .user-css ul.timeline::before {
+    left: 14px !important;
+    margin-left: 0 !important;
+  }
+
+  .user-css ul.timeline li .tl-circ {
+    left: 14px !important;
+    margin-left: -9px !important;
+    width: 18px !important;
+    height: 18px !important;
+    top: 32px !important;
+  }
+
+  .user-css ul.timeline li .timeline-panel {
+    width: calc(100% - 42px) !important;
+    float: right !important;
+    margin-top: 12px !important;
+  }
+
+  .user-css blockquote,
+  .user-css-extended blockquote {
+    font-size: 22px;
+    border-width: 28px 12px 10px 30px !important;
+  }
+
+  .user-css .quote-portrait,
+  .user-css .quote-dead {
+    padding: 134px 16px 16px 16px !important;
+  }
+
+  .user-css .quote-portrait .user-css-image-thumbnail,
+  .user-css .quote-dead .user-css-image-thumbnail {
+    top: 18px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+  }
+
+  .user-css .deity-box {
+    flex-direction: column;
+    text-align: left;
+  }
+
+  .user-css .deity-box .deity-art,
+  .user-css .deity-box .row .col-md-4,
+  .user-css .deity-box .row .col-md-5,
+  .user-css .deity-box .user-css-image-thumbnail {
+    max-width: 100%;
+    flex: 0 0 auto;
+  }
+}
