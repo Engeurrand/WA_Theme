@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SAGRAS WORLD THEME - MONSTER HUNTER x HELIANA S GUIDE (V9 - ARTICLEBLOCK COVERS)
+   SAGRAS WORLD THEME - MONSTER HUNTER x HELIANA S GUIDE (V17 - NOUVELLES FIORITURES QUOTES et 4 PINCEAUX H2)
    Direction artistique : Monster Hunter / Heliana s Guide to Monster Hunting
    Palette de référence : Color-Hex #28800 (#006e51, #af9483, #ad5d5d, #d8ae47, #9dafaf)
    Cible : World Anvil (Default World Anvil Theme sans blocs custom requis)
@@ -195,17 +195,24 @@
 /* --------------------------------------------------------------------------
    4. FEUILLE DE PARCHEMIN SEMI-TRANSPARENTE  et  TEXTE GLOBAL
    -------------------------------------------------------------------------- */
-.user-css.page,
+.user-css.page:not(#world-navigation-sidebar),
 .user-css-extended .page,
 .user-css-extended .card-box {
   position: relative !important;
   background-color: var(--colorPageBg) !important;
-  background-image: radial-gradient(ellipse at center, rgba(242, 229, 214, 0.25) 0%, rgba(145, 114, 94, 0.16) 100%) !important;
+  background-image:
+    radial-gradient(560px 360px at 0% 12%, rgba(0, 110, 81, 0.14) 0%, rgba(0, 110, 81, 0.04) 48%, transparent 75%),
+    radial-gradient(520px 340px at 100% 34%, rgba(182, 134, 48, 0.14) 0%, rgba(182, 134, 48, 0.04) 48%, transparent 74%),
+    radial-gradient(600px 380px at 4% 72%, rgba(132, 74, 58, 0.11) 0%, rgba(132, 74, 58, 0.03) 48%, transparent 74%),
+    radial-gradient(580px 360px at 96% 94%, rgba(0, 110, 81, 0.16) 0%, rgba(0, 110, 81, 0.05) 48%, transparent 75%),
+    radial-gradient(ellipse at center, rgba(242, 229, 214, 0.25) 0%, rgba(145, 114, 94, 0.18) 100%) !important;
   color: var(--colorInk) !important;
   border: 1px solid rgba(104, 73, 56, 0.55) !important;
   box-shadow: 0 10px 34px rgba(15, 10, 8, 0.55), inset 0 0 60px rgba(88, 60, 44, 0.14) !important;
   border-radius: 3px;
 }
+
+
 
 .user-css,
 .user-css p,
@@ -260,6 +267,20 @@
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, rgba(0, 0, 0, 0.55) 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 72%, rgba(0, 0, 0, 0.55) 88%, transparent 100%);
+}
+
+/* Effet cloudy sur les portraits UNIQUEMENT (haut + bas + côtés ; jamais les images du corps ni du fullfooter) */
+.user-css .character-article-portrait,
+.user-css.template-person .article-content-right .user-css-image-thumbnail:not(.quote-portrait .user-css-image-thumbnail):not(.quote-dead .user-css-image-thumbnail):not(.crest-frame .user-css-image-thumbnail):not(.deity-box .user-css-image-thumbnail):not(.organization-flag) img,
+.user-css .portrait-fade img {
+  border: none !important;
+  box-shadow: none !important;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 80%, transparent 100%), linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 80%, transparent 100%), linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%);
+  mask-composite: intersect;
 }
 
 /* Barre de recherche superposée en haut à gauche sur l image de couverture */
@@ -440,8 +461,7 @@
   transform: translateX(-50%);
   width: min(62%, 520px);
   height: 28px;
-  background: url(https://www.worldanvil.com/uploads/images/b5ba355864016e3cb3b6f0fd8ca28673.png) center / contain no-repeat;
-  filter: hue-rotate(150deg) saturate(2.1) brightness(0.76);
+  background: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/574835fbfaee2b1728ec808b4a6eb1d5.png) center / contain no-repeat;
   pointer-events: none;
 }
 
@@ -469,6 +489,36 @@
   vertical-align: middle;
   margin: 0 10px;
   opacity: 0.78;
+}
+
+/* Masquer les icônes FontAwesome dans les titres et headers (conservées dans la navigation et le fil d Ariane) */
+.user-css .article-title-icon,
+.user-css .category-title-icon-wrapper,
+.user-css .article-title h1 i,
+.user-css .article-title h1 svg,
+.user-css h1.article-title i,
+.user-css h1.article-title svg,
+.user-css h1.world-title i,
+.user-css h1.world-title svg,
+.user-css h1.timeline-header i,
+.user-css h1.timeline-header svg,
+.user-css .category-title i,
+.user-css .category-title svg,
+.user-css .article-content h1 i,
+.user-css .article-content h1 svg,
+.user-css .article-content h2 i,
+.user-css .article-content h2 svg,
+.user-css .article-content h3 i,
+.user-css .article-content h3 svg,
+.user-css .article-content h4 i,
+.user-css .article-content h4 svg,
+.user-css .article-content h5:not(#world-menu h5):not(.list-box h5) i,
+.user-css .article-content h5:not(#world-menu h5):not(.list-box h5) svg,
+.user-css .article-content h6 i,
+.user-css .article-content h6 svg,
+.user-css .article-panel .heading i,
+.user-css .article-panel .heading svg {
+  display: none !important;
 }
 
 /* Titre principal de l article (H1) : vert forêt harmonieux + fioritures H1 adaptées en largeur  et  multi-lignes */
@@ -509,10 +559,9 @@
   right: 0;
   height: 30px;
   z-index: -1;
-  background-image: url(https://www.worldanvil.com/uploads/images/0cac3d3fb78043b5d5116fc3f1ff5b16.png);
+  background-image: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/b3029a6b10f14db22065931aad4b7b9e.png);
   background-size: 100% 108px;
   background-repeat: no-repeat;
-  filter: hue-rotate(150deg) saturate(2.1) brightness(0.76);
   pointer-events: none;
 }
 
@@ -551,7 +600,7 @@
   text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.80);
   background: none !important;
   border: none !important;
-  padding: 12px 92px 12px 24px;
+  padding: 12px 104px 12px 24px;
   margin: 28px 0 14px 0;
   box-sizing: border-box;
 }
@@ -570,11 +619,33 @@
   border-style: solid;
   border-color: transparent !important;
   border-width: 18px 92px 16px 28px;
-  border-image-source: url(https://www.worldanvil.com/uploads/images/848f78058c1636b322394e9322b3248a.png);
+  border-image-source: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/3b5b6ca16ef4746592c129b272ab283e.png);
   border-image-slice: 65 570 39 140 fill;
   border-image-repeat: stretch;
-  filter: hue-rotate(150deg) saturate(2.0) brightness(0.76);
   pointer-events: none;
+}
+
+/* Rotation automatique des 4 coups de pinceau H2 (base + alt1 + alt2 + alt3) */
+.user-css h2:nth-of-type(4n+2)::before,
+.user-css.page-world-homepage h2:nth-of-type(4n+2)::before,
+.user-css.page-category h2:nth-of-type(4n+2)::before,
+.user-css-extended h2:nth-of-type(4n+2)::before {
+  border-image-source: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/ce85b825157b572a0b5ab3b45c08d78f.png);
+}
+
+.user-css h2:nth-of-type(4n+3)::before,
+.user-css.page-world-homepage h2:nth-of-type(4n+3)::before,
+.user-css.page-category h2:nth-of-type(4n+3)::before,
+.user-css-extended h2:nth-of-type(4n+3)::before {
+  border-image-source: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/7243adb565dc733da19b90990dbf59cb.png);
+  border-image-slice: 65 650 39 140 fill;
+}
+
+.user-css h2:nth-of-type(4n)::before,
+.user-css.page-world-homepage h2:nth-of-type(4n)::before,
+.user-css.page-category h2:nth-of-type(4n)::before,
+.user-css-extended h2:nth-of-type(4n)::before {
+  border-image-source: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/059be57e4ac2ae55ed661780e4e63d5e.png);
 }
 
 /* Centrage propre du coup de pinceau sur les en-têtes d ères de chronologie */
@@ -612,6 +683,9 @@
 /* BBCode [h2]  vers  H3 (Grand sous-titre émeraude  et  laiton) */
 .user-css h3,
 .user-css-extended h3 {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
   font-size: 24px;
   font-weight: 800;
   text-transform: capitalize;
@@ -620,6 +694,12 @@
   padding-bottom: 5px;
   margin-top: 24px;
   margin-bottom: 11px;
+}
+
+.user-css h3.world-currentDate,
+.user-css .era-header h3 {
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* BBCode [h3]  vers  H4 (À mi-chemin entre H3 24px et H5 18px) */
@@ -704,6 +784,10 @@
    -------------------------------------------------------------------------- */
 .user-css blockquote,
 .user-css-extended blockquote {
+  display: block;
+  width: fit-content !important;
+  max-width: 100% !important;
+  min-width: 180px;
   position: relative;
   z-index: 1;
   background: transparent !important;
@@ -716,7 +800,7 @@
   box-shadow: none !important;
   border: none !important;
   border-radius: 0 !important;
-  padding: 26px 22px 16px 36px !important;
+  padding: 24px 22px 18px 42px !important;
   margin: 20px 6px !important;
 }
 
@@ -729,11 +813,10 @@
   pointer-events: none;
   border-style: solid !important;
   border-color: transparent !important;
-  border-width: 34px 16px 14px 36px !important;
-  border-image-source: url(https://www.worldanvil.com/uploads/images/9a4f6b49fdfb732435010ed510fed9bc.png) !important;
-  border-image-slice: 350 150 120 360 !important;
+  border-width: 41px 11px 12px 40px !important;
+  border-image-source: url(https://wa-cdn.nyc3.cdn.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/67e05296e9d542a5b0a2566691e80903.png) !important;
+  border-image-slice: 340 90 95 330 !important;
   border-image-repeat: stretch !important;
-  filter: hue-rotate(164deg) saturate(2.1) brightness(0.76);
 }
 
 .user-css blockquote p,
@@ -835,7 +918,7 @@
   left: 0;
   right: 0;
   height: 19px;
-  background-image: url(https://media.dndbeyond.com/compendium-images/hgtmh/ui/helianas-sidebar.png);
+  background-image: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/ed73f2c8bfd7a47413fa6744a8cd2b44.png);
   background-size: 100% 100%;
   background-repeat: no-repeat;
   pointer-events: none;
@@ -849,7 +932,7 @@
   left: 0;
   right: 0;
   height: 19px;
-  background-image: url(https://media.dndbeyond.com/compendium-images/hgtmh/ui/helianas-sidebar.png);
+  background-image: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/ed73f2c8bfd7a47413fa6744a8cd2b44.png);
   background-size: 100% 100%;
   background-repeat: no-repeat;
   transform: scaleY(-1);
@@ -865,13 +948,13 @@
 @media (max-width: 534px) {
   .user-css .aloud::before,
   .user-css-extended .aloud::before {
-    background-image: url(https://media.dndbeyond.com/compendium-images/hgtmh/ui/helianas-sidebar-small.png);
+    background-image: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/e6bfb9a43e9591365a963efc4ba7b7ea.png);
     top: -20px;
     height: 20px;
   }
   .user-css .aloud::after,
   .user-css-extended .aloud::after {
-    background-image: url(https://media.dndbeyond.com/compendium-images/hgtmh/ui/helianas-sidebar-small.png);
+    background-image: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/e6bfb9a43e9591365a963efc4ba7b7ea.png);
     bottom: -20px;
     height: 20px;
   }
@@ -920,10 +1003,9 @@
   left: -1px;
   right: -1px;
   height: 21px;
-  background-image: url(https://media.dndbeyond.com/compendium-images/hgtmh/ui/stat-block-header.png);
+  background-image: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/bbd32c55333ae3692a6b929e7aed89ad.png);
   background-size: 100% 100%;
   background-repeat: no-repeat;
-  filter: hue-rotate(150deg) saturate(2.1) brightness(0.76);
   pointer-events: none;
 }
 
@@ -939,11 +1021,10 @@
   left: -1px;
   right: -1px;
   height: 21px;
-  background-image: url(https://media.dndbeyond.com/compendium-images/hgtmh/ui/stat-block-header.png);
+  background-image: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/bbd32c55333ae3692a6b929e7aed89ad.png);
   background-size: 100% 100%;
   background-repeat: no-repeat;
   transform: scaleY(-1);
-  filter: hue-rotate(150deg) saturate(2.1) brightness(0.76);
   pointer-events: none;
 }
 
@@ -1260,13 +1341,118 @@
   font-style: normal;
 }
 
-/* Menu de navigation latéral gauche (#world-navigation-sidebar) */
+/* Bouton boussole en laiton pour ouvrir le menu de navigation gauche */
+.user-css-presentation .world-navigation-palette-trigger {
+  position: fixed !important;
+  top: 196px !important;
+  left: 10px !important;
+  width: 50px !important;
+  height: 50px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle at 34% 30%, #f5df9c 0%, #c89b3c 16%, #5e4312 31%, #013c2c 34%, #002017 85%) !important;
+  border: 2.5px solid #d8ae47 !important;
+  box-shadow: 0 0 0 2px #1a120b, 0 5px 15px rgba(0, 0, 0, 0.62), inset 0 0 10px rgba(216, 174, 71, 0.35) !important;
+  cursor: pointer !important;
+  overflow: visible !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  z-index: 1600 !important;
+}
+
+.user-css-presentation .world-navigation-palette-trigger i,
+.user-css-presentation .world-navigation-palette-trigger svg {
+  display: none !important;
+}
+
+.user-css-presentation .world-navigation-palette-trigger::before {
+  content: attr(data-x);
+  position: absolute;
+  inset: 5px;
+  background: linear-gradient(135deg, #fff1ba 0%, #d8ae47 50%, #8b6216 100%);
+  -webkit-clip-path: polygon(50% 4%, 58% 42%, 96% 50%, 58% 58%, 50% 96%, 42% 58%, 4% 50%, 42% 42%);
+  clip-path: polygon(50% 4%, 58% 42%, 96% 50%, 58% 58%, 50% 96%, 42% 58%, 4% 50%, 42% 42%);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.user-css-presentation .world-navigation-palette-trigger::after {
+  content: attr(data-x);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff6d6 0%, #d8ae47 58%, #6d4c10 100%);
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+
+.user-css-presentation .world-navigation-palette-trigger:hover,
+.user-css-presentation .world-navigation-palette-trigger.world-navigation-palette-trigger-active {
+  transform: scale(1.07);
+  filter: drop-shadow(0 0 8px rgba(237, 208, 130, 0.72));
+}
+
+.user-css-presentation .world-navigation-palette-trigger:hover::before,
+.user-css-presentation .world-navigation-palette-trigger.world-navigation-palette-trigger-active::before {
+  transform: rotate(45deg) scale(1.06);
+}
+
+@keyframes sagrasSidebarSlide {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Panneau latéral gauche façon carnet de chasse en cuir vert sombre et laiton (toujours fixed, hors flux) */
 #world-navigation-sidebar,
-#world-navigation-sidebar.user-css {
-  background: linear-gradient(180deg, #002b20 0%, #0a1f1a 100%) !important;
+#world-navigation-sidebar.user-css.page {
+  position: fixed !important;
+  top: 75px !important;
+  left: 72px !important;
+  margin: 0 !important;
+  max-height: 75vh !important;
+  overflow: auto !important;
+  z-index: 1500 !important;
+  background-color: #062119 !important;
+  background-image:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.015) 0 2px, transparent 2px 6px),
+    radial-gradient(circle at 20% 15%, rgba(0, 110, 81, 0.24) 0%, transparent 55%),
+    linear-gradient(180deg, #06261d 0%, #031510 100%) !important;
   color: var(--colorCreamFull) !important;
-  border-right: 2px solid var(--colorBrass) !important;
-  box-shadow: 4px 0 18px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(216, 174, 71, 0.45) !important;
+  border-right: 3px solid var(--colorBrass) !important;
+  border-radius: 4px !important;
+  padding: 14px 16px 22px 16px !important;
+  box-shadow:
+    inset -6px 0 0 rgba(3, 18, 13, 0.85),
+    inset -7px 0 0 rgba(216, 174, 71, 0.42),
+    6px 0 28px rgba(0, 0, 0, 0.68) !important;
+}
+
+#world-navigation-sidebar.sidebar-panel-open {
+  display: block !important;
+  animation: sagrasSidebarSlide 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#world-navigation-sidebar::before {
+  content: attr(data-x);
+  display: block;
+  width: calc(100% + 4px);
+  height: 16px;
+  margin: -2px -2px 8px -2px;
+  background-image: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/bbd32c55333ae3692a6b929e7aed89ad.png);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  opacity: 0.92;
+  pointer-events: none;
 }
 
 #world-navigation-sidebar h1,
@@ -1346,10 +1532,9 @@
   left: -1.5px;
   right: -1.5px;
   height: 18px;
-  background-image: url(https://media.dndbeyond.com/compendium-images/hgtmh/ui/stat-block-header.png);
+  background-image: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/bbd32c55333ae3692a6b929e7aed89ad.png);
   background-size: 100% 100%;
   background-repeat: no-repeat;
-  filter: hue-rotate(150deg) saturate(2.1) brightness(0.76);
   pointer-events: none;
 }
 
@@ -1365,11 +1550,10 @@
   left: -1.5px;
   right: -1.5px;
   height: 18px;
-  background-image: url(https://media.dndbeyond.com/compendium-images/hgtmh/ui/stat-block-header.png);
+  background-image: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/bbd32c55333ae3692a6b929e7aed89ad.png);
   background-size: 100% 100%;
   background-repeat: no-repeat;
   transform: scaleY(-1);
-  filter: hue-rotate(150deg) saturate(2.1) brightness(0.76);
   pointer-events: none;
 }
 
@@ -1490,10 +1674,9 @@
   left: -1.5px;
   right: -1.5px;
   height: 21px;
-  background-image: url(https://media.dndbeyond.com/compendium-images/hgtmh/ui/stat-block-header.png);
+  background-image: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/bbd32c55333ae3692a6b929e7aed89ad.png);
   background-size: 100% 100%;
   background-repeat: no-repeat;
-  filter: hue-rotate(150deg) saturate(2.1) brightness(0.76);
   pointer-events: none;
 }
 
@@ -1806,12 +1989,18 @@
 /* 18.1 CITATION AVEC PORTRAIT FIXE A GAUCHE : classes quote-portrait et quote-dead */
 .user-css .quote-portrait,
 .user-css .quote-dead {
+  display: block;
+  width: fit-content !important;
+  max-width: 100% !important;
+  min-width: 240px;
   position: relative;
   z-index: 1;
   min-height: 132px;
   padding: 26px 24px 20px 138px !important;
   margin: 22px 6px !important;
+  background: transparent !important;
   border: none !important;
+  box-shadow: none !important;
   font-family: var(--fontQuote) !important;
   font-size: 27px;
   line-height: 1.32;
@@ -1828,11 +2017,10 @@
   pointer-events: none;
   border-style: solid !important;
   border-color: transparent !important;
-  border-width: 24px 14px 12px 26px !important;
-  border-image-source: url(https://www.worldanvil.com/uploads/images/9a4f6b49fdfb732435010ed510fed9bc.png) !important;
-  border-image-slice: 350 150 120 360 !important;
+  border-width: 34px 10px 10px 33px !important;
+  border-image-source: url(https://wa-cdn.nyc3.cdn.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/67e05296e9d542a5b0a2566691e80903.png) !important;
+  border-image-slice: 340 90 95 330 !important;
   border-image-repeat: stretch !important;
-  filter: hue-rotate(164deg) saturate(2.1) brightness(0.76);
 }
 
 .user-css .quote-portrait:has(.row),
@@ -1862,6 +2050,15 @@
   margin: 0 auto !important;
 }
 
+.user-css .quote-portrait .user-css-image-thumbnail a,
+.user-css .quote-dead .user-css-image-thumbnail a {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
 .user-css .quote-portrait img,
 .user-css .quote-dead img {
   width: 96px !important;
@@ -1871,6 +2068,7 @@
   min-height: 96px !important;
   max-height: 96px !important;
   object-fit: cover !important;
+  object-position: 50% 15% !important;
   border-radius: 50% !important;
   border: 2.5px solid var(--colorBrass) !important;
   box-shadow: 0 0 0 2px var(--colorHunterDeep), 0 4px 10px rgba(0, 0, 0, 0.30) !important;
@@ -1953,10 +2151,9 @@
   left: -1px;
   right: -1px;
   height: 22px;
-  background-image: url(https://media.dndbeyond.com/compendium-images/hgtmh/ui/stat-block-header.png);
+  background-image: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/bbd32c55333ae3692a6b929e7aed89ad.png);
   background-size: 100% 100%;
   background-repeat: no-repeat;
-  filter: hue-rotate(150deg) saturate(2.1) brightness(0.76);
   pointer-events: none;
 }
 
@@ -2019,9 +2216,8 @@
   left: -1px;
   right: -1px;
   height: 22px;
-  background-image: url(https://media.dndbeyond.com/compendium-images/hgtmh/ui/stat-block-header.png);
+  background-image: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/bbd32c55333ae3692a6b929e7aed89ad.png);
   background-size: 100% 100%;
-  filter: hue-rotate(150deg) saturate(2.1) brightness(0.76);
   pointer-events: none;
 }
 
@@ -2035,7 +2231,7 @@
   left: -1px;
   right: -1px;
   height: 19px;
-  background-image: url(https://media.dndbeyond.com/compendium-images/hgtmh/ui/helianas-sidebar.png);
+  background-image: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/ed73f2c8bfd7a47413fa6744a8cd2b44.png);
   background-size: 100% 100%;
   pointer-events: none;
 }
@@ -2143,6 +2339,9 @@
 .user-css[class*=tag-sororite-boisclaire] { --n22: 1; --b22: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/b69e91b39d32bab5f7479eb1456bcb33.png); --sz22: var(--bw) auto; }
 .user-css[class*=tag-spidafet] { --n23: 1; --b23: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/54031b07d51185d10e351c25adb3338d.png); --sz23: var(--bw) auto; }
 .user-css[class*=tag-vivelaine] { --n24: 1; --b24: url(https://wa-cdn.nyc3.cdn.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/7374b899606e6a15463f6ba4b9a3888a.png); --sz24: var(--bw) auto; }
+.user-css[class*=tag-varyssar] { --n25: 1; --b25: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/ab4717ab9c75d83d64d456d29735f844.png); --sz25: var(--bw) auto; }
+.user-css[class*=tag-scarabee],
+.user-css[class*=tag-scarabées] { --n26: 1; --b26: url(https://wa-cdn.nyc3.digitaloceanspaces.com/user-data/production/81a94115-689c-4302-bcee-8e06d56df3fb/uploads/images/da88f5374abdf96e20dadeef18942506.png); --sz26: var(--bw) auto; }
 
 /* Affichage simultané et centré de TOUS les blasons actifs au-dessus du sidebar top / portrait */
 .user-css[class*=tag-ankh_dekhet] .article-content-right::before,
@@ -2174,7 +2373,10 @@
 .user-css[class*=tag-sororite_boisclaire] .article-content-right::before,
 .user-css[class*=tag-sororite-boisclaire] .article-content-right::before,
 .user-css[class*=tag-spidafet] .article-content-right::before,
-.user-css[class*=tag-vivelaine] .article-content-right::before {
+.user-css[class*=tag-vivelaine] .article-content-right::before,
+.user-css[class*=tag-varyssar] .article-content-right::before,
+.user-css[class*=tag-scarabee] .article-content-right::before,
+.user-css[class*=tag-scarabées] .article-content-right::before {
   content: attr(data-x);
   display: block;
   width: 100%;
@@ -2274,7 +2476,15 @@
   --r24: round(down, var(--s23) / 4, 1);
   --x24: calc(50% - (min(4, var(--bt) - var(--r24) * 4) - 1) * var(--bhstep) + (var(--s23) - var(--r24) * 4) * var(--bstep));
   --y24: calc(var(--r24) * var(--brow));
-  --bt: var(--s24);
+  --s25: calc(var(--s24) + var(--n25, 0));
+  --r25: round(down, var(--s24) / 4, 1);
+  --x25: calc(50% - (min(4, var(--bt) - var(--r25) * 4) - 1) * var(--bhstep) + (var(--s24) - var(--r25) * 4) * var(--bstep));
+  --y25: calc(var(--r25) * var(--brow));
+  --s26: calc(var(--s25) + var(--n26, 0));
+  --r26: round(down, var(--s25) / 4, 1);
+  --x26: calc(50% - (min(4, var(--bt) - var(--r26) * 4) - 1) * var(--bhstep) + (var(--s25) - var(--r26) * 4) * var(--bstep));
+  --y26: calc(var(--r26) * var(--brow));
+  --bt: var(--s26);
   --rows: round(up, var(--bt) / 4, 1);
   height: calc(var(--rows) * var(--brow) - 8px);
   margin-bottom: 14px;
@@ -2303,7 +2513,9 @@
     var(--b21, linear-gradient(transparent, transparent)),
     var(--b22, linear-gradient(transparent, transparent)),
     var(--b23, linear-gradient(transparent, transparent)),
-    var(--b24, linear-gradient(transparent, transparent));
+    var(--b24, linear-gradient(transparent, transparent)),
+    var(--b25, linear-gradient(transparent, transparent)),
+    var(--b26, linear-gradient(transparent, transparent));
   background-position:
     var(--x01) var(--y01),
     var(--x02) var(--y02),
@@ -2328,7 +2540,9 @@
     var(--x21) var(--y21),
     var(--x22) var(--y22),
     var(--x23) var(--y23),
-    var(--x24) var(--y24);
+    var(--x24) var(--y24),
+    var(--x25) var(--y25),
+    var(--x26) var(--y26);
   background-size:
     var(--sz01, 0 0),
     var(--sz02, 0 0),
@@ -2353,7 +2567,9 @@
     var(--sz21, 0 0),
     var(--sz22, 0 0),
     var(--sz23, 0 0),
-    var(--sz24, 0 0);
+    var(--sz24, 0 0),
+    var(--sz25, 0 0),
+    var(--sz26, 0 0);
   filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.36));
   pointer-events: none;
 }
@@ -2458,7 +2674,12 @@
   .user-css blockquote,
   .user-css-extended blockquote {
     font-size: 22px;
-    border-width: 28px 12px 10px 30px !important;
+    padding: 20px 16px 14px 32px !important;
+  }
+
+  .user-css blockquote::before,
+  .user-css-extended blockquote::before {
+    border-width: 32px 9px 9px 31px !important;
   }
 
   .user-css .quote-portrait,
